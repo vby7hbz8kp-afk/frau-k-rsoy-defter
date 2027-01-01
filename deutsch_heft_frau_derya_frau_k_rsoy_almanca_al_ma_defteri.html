@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch-Heft &amp; Frau Derya (Frau Kırsoy) — Almanca Çalışma Defteri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f7f2e7;
+            --paper-card: #fcfaf5;
+            --paper-ruled: rgba(154, 178, 212, 0.28);
+            --margin-red: rgba(184, 50, 39, 0.34);
+            --border-line: #e5dec9;
+            --ink: #1b2232;
+            --ink-muted: #5c6475;
+            --cobalt: #1e4d8c;
+            --vermilion: #b83227;
+            --forest: #1f6e43;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+
+        .font-serif-note {
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Lined notebook paper background */
+        .notebook-paper {
+            background-color: var(--paper);
+            background-image:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 29px,
+                    var(--paper-ruled) 29px,
+                    var(--paper-ruled) 30px
+                );
+        }
+
+        .notebook-page-card {
+            position: relative;
+            background-color: var(--paper-card);
+            border: 1px solid var(--border-line);
+            box-shadow: 0 2px 0 #e5dec9, 0 10px 24px -12px rgba(27, 34, 50, 0.14);
+        }
+
+        /* Left red margin + ruled lines */
+        .margin-ruled-card {
+            position: relative;
+            background-color: var(--paper-card);
+            border: 1px solid var(--border-line);
+            background-image:
+                linear-gradient(to right, transparent 34px, var(--margin-red) 34px, var(--margin-red) 35.5px, transparent 35.5px),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(154, 178, 212, 0.18) 31px,
+                    rgba(154, 178, 212, 0.18) 32px
+                );
+        }
+
+        @media (min-width: 640px) {
+            .margin-ruled-card {
+                background-image:
+                    linear-gradient(to right, transparent 46px, var(--margin-red) 46px, var(--margin-red) 47.5px, transparent 47.5px),
+                    repeating-linear-gradient(
+                        to bottom,
+                        transparent 0px,
+                        transparent 31px,
+                        rgba(154, 178, 212, 0.18) 31px,
+                        rgba(154, 178, 212, 0.18) 32px
+                    );
+            }
+        }
+
+        /* 3D flashcard flip */
+        .flashcard-scene {
+            perspective: 1200px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 50, 39, 0.45); }
+            50% { box-shadow: 0 0 0 11px rgba(184, 50, 39, 0); }
+        }
+
+        @keyframes panelExpand {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .corner-bubble-btn {
+            animation: bubbleFloat 3.5s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mic-listening-active {
+            animation: micPulse 1.25s infinite;
+        }
+
+        .modal-expand-in {
+            animation: panelExpand 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #efe8d8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7bba3;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9f9074;
+        }
+    </style>
+</head>
+<body class="notebook-paper min-h-screen text-[#1b2232]">
+
+    <!-- ===================================================================== -->
+    <!-- 1. GİRİŞ & KAYIT EKRANI (ÖN YÜKLÜ HESAP YOK - LOCALSTORAGE)          -->
+    <!-- ===================================================================== -->
+    <section id="view-login" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#e8eff8] text-[#1e4d8c] border border-[#c8d8ee]">
+                    <span>🇩🇪</span> Deutsch-Heft &amp; Frau Derya
+                </span>
+                <span class="font-hand text-xl text-[#b83227] font-bold">Persönliches Heft</span>
+            </div>
+
+            <h1 class="font-serif-note text-2xl sm:text-3xl font-bold text-[#1b2232] leading-tight">
+                Almanca Çalışma Defterine Hoş Geldin
+            </h1>
+            <p class="mt-2 text-sm text-[#5c6475] leading-relaxed">
+                Kelime kartları, alıştırmalar, sözlük, dil bilgisi notları ve varsayılan <strong class="text-[#1e4d8c]">A1</strong> seviyesinde başlayıp isteğine göre <strong class="text-[#1f6e43]">A1–C2</strong> düzeyine çıkabilen çevrimdışı yapay zekâ çalışma asistanın <strong class="text-[#1b2232]">Frau Derya (Frau Kırsoy)</strong> burada.
+            </p>
+
+            <!-- Bu Cihazda Oluşturulmuş Hesaplar -->
+            <div id="saved-accounts-box" class="hidden mt-4 p-3 rounded-xl bg-[#f7f2e7] border border-[#e5dec9]">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#5c6475] mb-2">
+                    Bu Cihazdaki Defter Hesapları
+                </p>
+                <div id="saved-accounts-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Giriş / Kaydol Sekmeleri -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#efe8d8] border border-[#e5dec9] mt-5 mb-5">
+                <button
+                    type="button"
+                    id="auth-tab-login"
+                    onclick="setAuthMode('login')"
+                    class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9] cursor-pointer transition"
+                >
+                    Giriş Yap
+                </button>
+                <button
+                    type="button"
+                    id="auth-tab-register"
+                    onclick="setAuthMode('register')"
+                    class="py-2 rounded-lg text-xs sm:text-sm font-semibold text-[#5c6475] hover:text-[#1b2232] cursor-pointer transition"
+                >
+                    Kaydol
+                </button>
+            </div>
+
+            <!-- Bildirim Mesajı -->
+            <div id="auth-message" class="hidden mb-4 rounded-lg px-3.5 py-2.5 text-xs font-semibold border"></div>
+
+            <!-- GİRİŞ FORMU -->
+            <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="login-identifier" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1.5">
+                        Kullanıcı Adı
+                    </label>
+                    <input
+                        id="login-identifier"
+                        type="text"
+                        required
+                        autocomplete="username"
+                        placeholder="Kullanıcı adını yaz..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1e4d8c]"
+                    >
+                </div>
+                <div>
+                    <label for="login-pin" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1.5">
+                        Şifre / PIN
+                    </label>
+                    <input
+                        id="login-pin"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="En az 4 karakter..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1e4d8c]"
+                    >
+                </div>
+                <button
+                    type="submit"
+                    class="w-full py-3 px-4 rounded-lg bg-[#1e4d8c] hover:bg-[#163969] text-white font-bold text-sm transition cursor-pointer shadow-sm"
+                >
+                    Deftere Gir →
+                </button>
+            </form>
+
+            <!-- KAYDOL FORMU -->
+            <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+                <div>
+                    <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1">
+                        Ad Soyad
+                    </label>
+                    <input
+                        id="reg-name"
+                        type="text"
+                        required
+                        placeholder="Örn: Deniz Demir"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1f6e43]"
+                    >
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="reg-username" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1">
+                            Kullanıcı Adı
+                        </label>
+                        <input
+                            id="reg-username"
+                            type="text"
+                            required
+                            autocomplete="username"
+                            placeholder="Örn: deniz123"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1f6e43]"
+                        >
+                    </div>
+                    <div>
+                        <label for="reg-pin" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1">
+                            Şifre (min. 4 karakter)
+                        </label>
+                        <input
+                            id="reg-pin"
+                            type="password"
+                            required
+                            minlength="4"
+                            autocomplete="new-password"
+                            placeholder="••••"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1f6e43]"
+                        >
+                    </div>
+                </div>
+                <div>
+                    <label for="reg-class" class="block text-xs font-bold uppercase tracking-wider text-[#5c6475] mb-1">
+                        Defter Etiketi (İsteğe bağlı)
+                    </label>
+                    <input
+                        id="reg-class"
+                        type="text"
+                        placeholder="Örn: A1 Başlangıç & Kademeli İlerleme"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-[#1b2232] text-sm font-medium focus:outline-none focus:border-[#1f6e43]"
+                    >
+                </div>
+                <button
+                    type="submit"
+                    class="w-full py-3 px-4 rounded-lg bg-[#1f6e43] hover:bg-[#175432] text-white font-bold text-sm transition cursor-pointer shadow-sm"
+                >
+                    Yeni Defter Oluştur ve Başla ✓
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ANA ÇALIŞMA DEFTERİ UYGULAMASI                                     -->
+    <!-- ===================================================================== -->
+    <div id="view-app" class="hidden min-h-screen flex-col">
+
+        <!-- Üst Defter Başlığı ve İstatistikler -->
+        <header class="sticky top-0 z-30 bg-[#fcfaf5]/95 backdrop-blur border-b border-[#e5dec9]">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-[#1e4d8c] text-white flex items-center justify-center font-hand text-2xl font-bold shrink-0">
+                        D
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="display-name" class="font-bold text-sm sm:text-base text-[#1b2232] truncate">Öğrenci</span>
+                            <span id="header-level-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf6f0] text-[#1f6e43] border border-[#b8dcc5] shrink-0">
+                                Frau Derya • A1
+                            </span>
+                        </div>
+                        <p id="display-meta" class="text-xs text-[#5c6475] truncate">defter@ornek.com • Defterim</p>
+                    </div>
+                </div>
+
+                <!-- İstatistik Rozetleri -->
+                <div class="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
+                    <div class="px-2.5 py-1.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9]">
+                        <span class="text-[#5c6475]">XP:</span>
+                        <span id="stat-xp" class="font-mono-code font-bold text-[#1e4d8c]">0</span>
+                    </div>
+                    <div class="hidden sm:block px-2.5 py-1.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9]">
+                        <span class="text-[#5c6475]">Bilinen:</span>
+                        <span id="stat-known" class="font-mono-code font-bold text-[#1f6e43]">0</span>
+                    </div>
+                    <div class="hidden md:block px-2.5 py-1.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9]">
+                        <span class="text-[#5c6475]">Yıldızlı:</span>
+                        <span id="stat-starred" class="font-mono-code font-bold text-[#b83227]">0</span>
+                    </div>
+                    <button
+                        type="button"
+                        id="btn-logout"
+                        onclick="logoutUser()"
+                        class="px-3 py-1.5 rounded-lg bg-[#fdf2f0] hover:bg-[#fae2de] text-[#b83227] border border-[#e5b5b0] font-bold transition cursor-pointer"
+                    >
+                        Çıkış Yap
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sekmeler -->
+            <nav aria-label="Defter Bölümleri" class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-tab="welcome" onclick="setTab('welcome')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition bg-[#1e4d8c] text-white">
+                    0. Hoş Geldin
+                </button>
+                <button type="button" data-tab="flashcards" onclick="setTab('flashcards')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition bg-[#f7f2e7] text-[#5c6475] hover:text-[#1b2232] border border-[#e5dec9]">
+                    1. Kelime Kartları
+                </button>
+                <button type="button" data-tab="exercises" onclick="setTab('exercises')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition bg-[#f7f2e7] text-[#5c6475] hover:text-[#1b2232] border border-[#e5dec9]">
+                    2. Alıştırmalar
+                </button>
+                <button type="button" data-tab="dictionary" onclick="setTab('dictionary')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition bg-[#f7f2e7] text-[#5c6475] hover:text-[#1b2232] border border-[#e5dec9]">
+                    3. Sözlük
+                </button>
+                <button type="button" data-tab="grammar" onclick="setTab('grammar')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition bg-[#f7f2e7] text-[#5c6475] hover:text-[#1b2232] border border-[#e5dec9]">
+                    4. Gramer &amp; Edatlar
+                </button>
+            </nav>
+        </header>
+
+        <!-- Ana İçerik -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 pb-28">
+
+            <!-- SEKME 0: HOŞ GELDİN EKRANI -->
+            <section id="tab-welcome" class="tab-panel space-y-6">
+                <div class="margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3.5">
+                            <div id="welcome-teacher-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#1e4d8c] bg-white shrink-0 shadow-xs"></div>
+                            <div>
+                                <span class="font-hand text-2xl sm:text-3xl font-bold text-[#b83227] block leading-none">
+                                    Willkommen im Lernheft!
+                                </span>
+                                <span class="text-xs font-semibold text-[#5c6475]">
+                                    Frau Derya (Frau Kırsoy) • Almanca Çalışma Defteri
+                                </span>
+                            </div>
+                        </div>
+                        <span id="welcome-account-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#f7f2e7] text-[#5c6475] border border-[#e5dec9] self-start sm:self-center">
+                            Defter Hazır
+                        </span>
+                    </div>
+
+                    <h2 class="font-serif-note text-2xl sm:text-4xl font-bold text-[#1b2232]">
+                        Deftere Hoş Geldin, <span id="welcome-student-name" class="text-[#1e4d8c]">Öğrenci</span>!
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-[#5c6475] leading-relaxed max-w-3xl">
+                        Bu çalışma defterinde isimlerin artikelleri (<em>der / das / die / die Pl.</em>), <strong>Akkusativ</strong> ve <strong>Dativ</strong> fiilleri, edatlar, <strong>N-Deklination</strong> kelimeleri ve dil bilgisi notları yer alır. Sağ alttaki konuşma balonundan açılan <strong class="text-[#1b2232]">Frau Derya</strong> çalışma asistanına varsayılan <strong>A1</strong> seviyesinde soru sorabilir veya istediğin zaman <strong>A1–C2</strong> düzeyine yükseltebilirsin.
+                    </p>
+
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <button type="button" data-jump-tab="flashcards" onclick="setTab('flashcards')" class="text-left p-4 rounded-xl bg-[#f7f2e7] hover:bg-[#efe7d5] border border-[#e5dec9] transition cursor-pointer group">
+                            <div class="text-xs font-bold text-[#1e4d8c] uppercase tracking-wider">1. Kelime Kartları</div>
+                            <div class="mt-1 font-bold text-base text-[#1b2232] group-hover:text-[#1e4d8c]">Kartlarla Çalış</div>
+                            <p class="mt-1 text-xs text-[#5c6475]">Çevir, ileri/geri geç, bilinenleri işaretle ve kategori seç.</p>
+                        </button>
+                        <button type="button" data-jump-tab="exercises" onclick="setTab('exercises')" class="text-left p-4 rounded-xl bg-[#f7f2e7] hover:bg-[#efe7d5] border border-[#e5dec9] transition cursor-pointer group">
+                            <div class="text-xs font-bold text-[#1f6e43] uppercase tracking-wider">2. Alıştırmalar</div>
+                            <div class="mt-1 font-bold text-base text-[#1b2232] group-hover:text-[#1f6e43]">Pratik &amp; Tekrar</div>
+                            <p class="mt-1 text-xs text-[#5c6475]">Çoktan seçmeli ve yazmalı sorular; yanlışları ayrıca tekrar çöz.</p>
+                        </button>
+                        <button type="button" data-jump-tab="dictionary" onclick="setTab('dictionary')" class="text-left p-4 rounded-xl bg-[#f7f2e7] hover:bg-[#efe7d5] border border-[#e5dec9] transition cursor-pointer group">
+                            <div class="text-xs font-bold text-[#b83227] uppercase tracking-wider">3. Sözlük</div>
+                            <div class="mt-1 font-bold text-base text-[#1b2232] group-hover:text-[#b83227]">Kelime Ara</div>
+                            <p class="mt-1 text-xs text-[#5c6475]">Artikel, çoğul ve örnek cümlelerle Almanca-Türkçe sözlük.</p>
+                        </button>
+                        <button type="button" id="btn-welcome-open-derya" onclick="openDeryaModal()" class="text-left p-4 rounded-xl bg-[#e8eff8] hover:bg-[#dce7f5] border border-[#bfd2ec] transition cursor-pointer group">
+                            <div class="text-xs font-bold text-[#1e4d8c] uppercase tracking-wider">Frau Derya AI</div>
+                            <div class="mt-1 font-bold text-base text-[#1e4d8c]">Sesli &amp; Yazılı Sor</div>
+                            <p class="mt-1 text-xs text-[#1b2232]/80">A1 başlangıç düzeyi, A1–C2 seviye kontrolü ve aç-kapa mikrofon.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kişisel Defter Notu Kartı -->
+                <div class="notebook-page-card rounded-2xl p-5 sm:p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serif-note text-lg sm:text-xl font-bold text-[#1b2232]">
+                            Kişisel Defter Notlarım
+                        </h3>
+                        <button
+                            type="button"
+                            id="btn-save-personal-note"
+                            onclick="savePersonalNote()"
+                            class="px-3.5 py-1.5 rounded-lg bg-[#1f6e43] hover:bg-[#175432] text-white text-xs font-bold cursor-pointer"
+                        >
+                            Notu Kaydet
+                        </button>
+                    </div>
+                    <textarea
+                        id="personal-study-note"
+                        rows="3"
+                        placeholder="Bugünkü ders notlarını veya dikkat etmek istediğin kelimeleri buraya yaz..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-sm text-[#1b2232] focus:outline-none focus:border-[#1e4d8c]"
+                    ></textarea>
+                    <p id="personal-note-status" class="text-xs font-semibold text-[#1f6e43]"></p>
+                </div>
+            </section>
+
+            <!-- SEKME 1: KELİME KARTLARI -->
+            <section id="tab-flashcards" class="tab-panel hidden space-y-5">
+                <div class="notebook-page-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="deck-filter" onchange="rebuildCardDeck()" aria-label="Kategori Filtresi" class="px-3 py-2 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-xs sm:text-sm font-semibold text-[#1b2232]">
+                            <option value="all">Tüm Kategoriler</option>
+                            <option value="der">der (Eril)</option>
+                            <option value="das">das (Nötr)</option>
+                            <option value="die">die (Dişil)</option>
+                            <option value="pl">die Pl. (Çoğul)</option>
+                            <option value="ndek">N-Deklination</option>
+                            <option value="starred">Yıldızlılar ★</option>
+                        </select>
+                        <button type="button" id="btn-shuffle-cards" onclick="shuffleCardDeck()" class="px-3 py-2 rounded-lg bg-[#f7f2e7] hover:bg-[#ece3d0] border border-[#e5dec9] text-xs sm:text-sm font-semibold cursor-pointer">
+                            Karıştır
+                        </button>
+                    </div>
+                    <div class="text-xs sm:text-sm font-mono-code font-bold text-[#5c6475]">
+                        Kart: <span id="card-counter" class="text-[#1e4d8c]">0 / 0</span>
+                    </div>
+                </div>
+
+                <div id="flashcard-container" class="max-w-2xl mx-auto">
+                    <div class="flashcard-scene">
+                        <div id="flashcard-inner" class="flashcard-inner min-h-[295px] sm:min-h-[325px]">
+                            <div id="flashcard-front" onclick="toggleFlipCard()" class="flashcard-face margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16 min-h-[295px] sm:min-h-[325px] flex flex-col justify-between cursor-pointer">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="card-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#e8eff8] text-[#1e4d8c]">
+                                        der
+                                    </span>
+                                    <button type="button" id="btn-card-star" onclick="toggleStarCurrentCard(event)" title="Yıldızla" class="px-2.5 py-1 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-sm font-bold cursor-pointer">
+                                        ☆
+                                    </button>
+                                </div>
+
+                                <div class="text-center my-4">
+                                    <div id="card-german-word" class="font-serif-note text-3xl sm:text-4xl font-bold text-[#1b2232]">
+                                        der Apfel
+                                    </div>
+                                    <div id="card-plural-info" class="mt-2 text-xs sm:text-sm font-mono-code text-[#5c6475]"></div>
+                                    <p class="mt-4 text-xs text-[#5c6475]">Türkçe karşılığı ve örnek cümleyi görmek için karta tıkla</p>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs text-[#5c6475]">
+                                    <span id="card-category-label">İsim • Defter Notu</span>
+                                    <button type="button" id="btn-flip-card" onclick="event.stopPropagation(); toggleFlipCard();" class="px-3 py-1.5 rounded-lg bg-[#1e4d8c] text-white font-bold cursor-pointer">
+                                        Çevir ↻
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="flashcard-back" onclick="toggleFlipCard()" class="flashcard-face flashcard-back margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16 min-h-[295px] sm:min-h-[325px] flex flex-col justify-between cursor-pointer">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#1f6e43]">Türkçe Karşılık &amp; Örnek</span>
+                                    <span id="card-mastered-badge" class="text-[11px] font-bold text-[#1f6e43]"></span>
+                                </div>
+
+                                <div class="my-3">
+                                    <div id="card-tr-meaning" class="text-2xl sm:text-3xl font-bold text-[#1f6e43]">
+                                        elma
+                                    </div>
+                                    <div id="card-example-de" class="mt-3 font-serif-note italic text-base sm:text-lg text-[#1b2232]"></div>
+                                    <div id="card-example-tr" class="mt-1 text-xs sm:text-sm text-[#5c6475]"></div>
+                                    <div id="card-grammar-note" class="mt-2 text-xs font-semibold text-[#b83227]"></div>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs text-[#5c6475]">
+                                    <span>Ön yüze dönmek için tıkla</span>
+                                    <button type="button" id="btn-flip-back" onclick="event.stopPropagation(); toggleFlipCard();" class="px-3 py-1.5 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] font-bold text-[#1b2232] cursor-pointer">
+                                        Ön Yüz ↺
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" id="btn-card-prev" onclick="prevCard()" class="py-2.5 px-3 rounded-xl bg-[#fcfaf5] hover:bg-[#f2ece0] border border-[#e5dec9] text-xs sm:text-sm font-bold text-[#5c6475] cursor-pointer">
+                            ← Önceki
+                        </button>
+                        <button type="button" id="btn-card-next" onclick="nextCard()" class="py-2.5 px-3 rounded-xl bg-[#fcfaf5] hover:bg-[#f2ece0] border border-[#e5dec9] text-xs sm:text-sm font-bold text-[#1b2232] cursor-pointer">
+                            Sonraki →
+                        </button>
+                        <button type="button" id="btn-card-review" onclick="markCardReview()" class="py-2.5 px-3 rounded-xl bg-[#fdf2f0] hover:bg-[#fae0dc] border border-[#e5b5b0] text-xs sm:text-sm font-bold text-[#b83227] cursor-pointer">
+                            Tekrar Et
+                        </button>
+                        <button type="button" id="btn-card-known" onclick="markCardKnown()" class="py-2.5 px-3 rounded-xl bg-[#edf6f0] hover:bg-[#d8efe1] border border-[#b8dcc5] text-xs sm:text-sm font-bold text-[#1f6e43] cursor-pointer">
+                            Öğrenildi (+10 XP)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKME 2: ALIŞTIRMALAR -->
+            <section id="tab-exercises" class="tab-panel hidden space-y-5">
+                <div class="notebook-page-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="exercise-topic" aria-label="Konu Seç" class="px-3 py-2 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-xs sm:text-sm font-semibold text-[#1b2232]">
+                            <option value="all">Tüm Konular</option>
+                            <option value="akk-dat-artikel">Artikel &amp; Hal (Akk / Dat)</option>
+                            <option value="praepositionen">Edatlar (für, um, durch, ohne, gegen, mit, zu, bei, nach, von, aus, seit)</option>
+                            <option value="verben">Akkusativ &amp; Dativ Fiiller</option>
+                            <option value="pronomen">Şahıs &amp; İyelik Zamirleri</option>
+                            <option value="ndek">N-Deklination</option>
+                        </select>
+
+                        <select id="exercise-mode" aria-label="Soru Tipi" class="px-3 py-2 rounded-lg bg-[#f7f2e7] border border-[#e5dec9] text-xs sm:text-sm font-semibold text-[#1b2232]">
+                            <option value="all">Karışık Soru Tipleri</option>
+                            <option value="mcq">Çoktan Seçmeli</option>
+                            <option value="write">Boşluk Doldurma / Çeviri Yazma</option>
+                            <option value="tf">Doğru / Yanlış</option>
+                        </select>
+
+                        <button type="button" id="btn-start-exercise" onclick="startSelectedExerciseSet(false)" class="px-4 py-2 rounded-lg bg-[#1e4d8c] hover:bg-[#163969] text-white text-xs sm:text-sm font-bold cursor-pointer">
+                            Yeni Set Başlat
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-retry-missed" onclick="startSelectedExerciseSet(true)" class="px-3.5 py-2 rounded-lg bg-[#fdf2f0] hover:bg-[#fae0dc] border border-[#e5b5b0] text-xs sm:text-sm font-bold text-[#b83227] cursor-pointer">
+                        Yanlış Yapılanları Tekrar Çöz (<span id="missed-count-badge">0</span>)
+                    </button>
+                </div>
+
+                <div id="exercise-stage" class="margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="ex-topic-tag" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#e8eff8] text-[#1e4d8c]">
+                            Konu
+                        </span>
+                        <span id="ex-progress-text" class="font-mono-code text-xs sm:text-sm font-bold text-[#5c6475]">
+                            Soru 1 / 8 • Skor: 0
+                        </span>
+                    </div>
+
+                    <h3 id="ex-prompt" class="font-serif-note text-xl sm:text-2xl font-bold text-[#1b2232] leading-snug">
+                        Soru yükleniyor...
+                    </h3>
+                    <p id="ex-hint" class="mt-2 text-xs sm:text-sm text-[#5c6475]"></p>
+
+                    <div id="ex-mcq-options" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 hidden"></div>
+
+                    <div id="ex-write-box" class="mt-5 hidden space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="insertUmlautChar('ä')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">ä</button>
+                            <button type="button" onclick="insertUmlautChar('ö')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">ö</button>
+                            <button type="button" onclick="insertUmlautChar('ü')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">ü</button>
+                            <button type="button" onclick="insertUmlautChar('ß')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">ß</button>
+                            <button type="button" onclick="insertUmlautChar('Ä')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">Ä</button>
+                            <button type="button" onclick="insertUmlautChar('Ö')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">Ö</button>
+                            <button type="button" onclick="insertUmlautChar('Ü')" class="umlaut-btn px-2.5 py-1 rounded bg-[#f7f2e7] hover:bg-[#e8e0cf] border border-[#e5dec9] font-mono-code text-xs font-bold cursor-pointer">Ü</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                                id="ex-write-input"
+                                type="text"
+                                onkeydown="handleWriteExerciseKeydown(event)"
+                                placeholder="Yanıtını buraya yaz..."
+                                class="flex-1 px-4 py-2.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-sm font-medium focus:outline-none focus:border-[#1e4d8c]"
+                            >
+                            <button type="button" id="btn-ex-check-write" onclick="checkWriteExercise()" class="px-5 py-2.5 rounded-xl bg-[#1f6e43] hover:bg-[#175432] text-white text-sm font-bold cursor-pointer">
+                                Kontrol Et
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ex-tf-box" class="mt-5 grid grid-cols-2 gap-3 hidden">
+                        <button type="button" onclick="evaluateExerciseAnswer('Richtig')" class="tf-btn py-3 px-4 rounded-xl bg-[#edf6f0] hover:bg-[#d7eee0] border border-[#b8dcc5] font-bold text-sm text-[#1f6e43] cursor-pointer">
+                            ✓ Richtig (Doğru)
+                        </button>
+                        <button type="button" onclick="evaluateExerciseAnswer('Falsch')" class="tf-btn py-3 px-4 rounded-xl bg-[#fdf2f0] hover:bg-[#fae0dc] border border-[#e5b5b0] font-bold text-sm text-[#b83227] cursor-pointer">
+                            ✕ Falsch (Yanlış)
+                        </button>
+                    </div>
+
+                    <div id="ex-feedback" class="hidden mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="btn-ex-ask-derya" onclick="askDeryaAboutCurrentExercise()" class="px-3.5 py-2 rounded-lg bg-[#f7f2e7] hover:bg-[#ece3d0] border border-[#e5dec9] text-xs font-bold text-[#1e4d8c] cursor-pointer">
+                            Frau Derya'ya Sor 💬
+                        </button>
+                        <button type="button" id="btn-ex-next" onclick="advanceExerciseQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-[#1e4d8c] hover:bg-[#163969] text-white text-sm font-bold cursor-pointer">
+                            Sonraki Soru →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKME 3: SÖZLÜK -->
+            <section id="tab-dictionary" class="tab-panel hidden space-y-5">
+                <div class="notebook-page-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <input
+                        id="dict-search"
+                        type="search"
+                        oninput="renderDictList()"
+                        placeholder="Almanca veya Türkçe kelime ara (ör: Fenster, komşu, helfen)..."
+                        class="flex-1 px-4 py-2.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-sm font-medium focus:outline-none focus:border-[#1e4d8c]"
+                    >
+                    <select id="dict-filter" onchange="renderDictList()" aria-label="Kategori Filtresi" class="px-3.5 py-2.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-sm font-semibold">
+                        <option value="all">Tümü</option>
+                        <option value="der">der</option>
+                        <option value="das">das</option>
+                        <option value="die">die</option>
+                        <option value="pl">Plural (die Pl.)</option>
+                        <option value="ndek">N-Deklination</option>
+                    </select>
+                </div>
+
+                <div id="dict-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </section>
+
+            <!-- SEKME 4: GRAMER & EDATLAR -->
+            <section id="tab-grammar" class="tab-panel hidden space-y-6">
+                <div class="margin-ruled-card rounded-2xl p-6 sm:p-8 pl-12 sm:pl-16 space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#b83227]">Grammatik &amp; Präpositionen • Gramer &amp; Edatlar</span>
+                        <h2 class="font-serif-note text-2xl sm:text-3xl font-bold text-[#1b2232] mt-1">
+                            Kasus, Fiil Ayrımı, Edatlar ve Cümle Yapıları
+                        </h2>
+                        <p class="mt-1 text-xs sm:text-sm text-[#5c6475]">
+                            Türkçe açıklamalar ve Almanca örneklerle.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="p-4 sm:p-5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base text-[#1e4d8c]">Kasus &amp; Edatlar (Akkusativ / Dativ / Genitiv)</h3>
+                                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#e8eff8] text-[#1e4d8c]">Kasuslehre</span>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm">
+                                <li><strong>Nominativ (Yalın Hal):</strong> <em>Wer? Was?</em> — <span class="font-serif-note italic text-[#1e4d8c]">„Der Schüler lernt Deutsch.“</span> <span class="text-[#5c6475]">(Öğrenci Almanca öğreniyor.)</span></li>
+                                <li><strong>Akkusativ (-i Hali):</strong> <em>Wen? Was? Wohin?</em> — <em>für, um, durch, ohne, gegen, entlang, bis</em>. <span class="font-serif-note italic text-[#1e4d8c]">„Ich kaufe das Geschenk für meinen Bruder.“</span></li>
+                                <li><strong>Dativ (-e Hali):</strong> <em>Wem? Wo? Woher?</em> — <em>zu, bei, mit, nach, von, aus, seit, gegenüber</em>. <span class="font-serif-note italic text-[#1f6e43]">„Sie fährt mit dem Bus und hilft dem Nachbarn.“</span></li>
+                                <li><strong>Genitiv (-in Hali):</strong> <em>Wessen?</em> — <em>trotz, wegen, während, statt</em>. <span class="font-serif-note italic text-[#b83227]">„Trotz des Regens gehen wir spazieren.“</span> <span class="text-[#5c6475]">(Yağmura rağmen yürüyüşe çıkıyoruz.)</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base text-[#1f6e43]">Trennbare / Untrennbare Verben &amp; Nebensätze</h3>
+                                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#edf6f0] text-[#1f6e43]">Satzbau</span>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm">
+                                <li><strong>Ayrılabilen Fiiller (Trennbare Verben):</strong> <em>an-, auf-, aus-, ein-, mit-, vor-, zu-, zurück-</em>. <span class="font-serif-note italic text-[#1f6e43]">„Ich höre dem Lehrer aufmerksam zu.“</span> <span class="text-[#5c6475]">(Öğretmeni dikkatle dinliyorum.)</span></li>
+                                <li><strong>Ayrılmayan Fiiller (Untrennbare Verben):</strong> <em>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</em> (ön ek ayrılmaz, <em>ge-</em> almaz). <span class="font-serif-note italic text-[#1e4d8c]">„Wir verstehen die Regel gut.“</span></li>
+                                <li><strong>Wechselpräpositionen:</strong> <em>an, auf, hinter, in, neben, über, unter, vor, zwischen</em> — hareket/yönelme (<em>Wohin?</em>) → <strong>Akkusativ</strong>; konum/yer (<em>Wo?</em>) → <strong>Dativ</strong>.</li>
+                                <li><strong>Nebensätze &amp; Konjunktiv:</strong> <em>weil, obwohl, dass, wenn</em> yan cümlelerinde çekimli fiil sona gider; kibarca dilek/olasılıkta <em>würde + Infinitiv</em> veya <em>Konjunktiv</em> kullanılır.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="notebook-page-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <h3 class="font-serif-note text-xl font-bold text-[#1e4d8c]">
+                            Şahıs ve İyelik Zamirleri Tablosu
+                        </h3>
+                        <p class="text-xs sm:text-sm text-[#5c6475] leading-relaxed">
+                            <strong>Akkusativ:</strong> <em>der → den</em> (<em>einen / keinen / meinen</em>). <strong>Dativ:</strong> <em>der/das → dem</em> (<em>einem / keinem / meinem</em>), <em>die → der</em> (<em>einer / keiner / meiner</em>), <em>die (Pl.) → den + (-n)</em>.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] font-mono-code text-xs leading-relaxed">
+                            <div><strong>Nom:</strong> ich, du, er, sie, es, wir, ihr, sie, Sie</div>
+                            <div><strong>Akk:</strong> mich, dich, ihn, sie, es, uns, euch, sie, Sie</div>
+                            <div><strong>Dat:</strong> mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen</div>
+                        </div>
+                    </div>
+
+                    <div class="notebook-page-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <h3 class="font-serif-note text-xl font-bold text-[#b83227]">
+                            Dativ Fiiller &amp; N-Deklination
+                        </h3>
+                        <p class="text-xs sm:text-sm text-[#5c6475] leading-relaxed">
+                            <strong>Dativ alan fiiller:</strong> <em>helfen, danken, antworten, glauben, zuhören, gratulieren, begegnen, folgen, vertrauen, gehören, gefallen, schmecken, passen, stehen</em>.
+                        </p>
+                        <p class="text-xs sm:text-sm text-[#5c6475] leading-relaxed">
+                            <strong>N-Deklination:</strong> <em>der Junge → dem/den Jungen</em>, <em>der Polizist → dem/den Polizisten</em>, <em>der Bauer → dem/den Bauern</em>, <em>der Herr → dem/den Herrn</em>, <em>der Mensch → dem/den Menschen</em>, <em>der Nachbar → dem/den Nachbarn</em>, <em>das Herz → dem Herzen</em>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HER ZAMAN KÖŞEDE DURAN FRAU DERYA KONUŞMA BALONU WIDGET'I         -->
+    <!-- ===================================================================== -->
+    <div id="derya-corner-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+        <button
+            type="button"
+            id="derya-bubble-btn"
+            onclick="openDeryaModal()"
+            aria-label="Frau Derya çalışma asistanını aç"
+            class="corner-bubble-btn group flex items-center gap-3 bg-[#fcfaf5] hover:bg-[#f4ede0] border-2 border-[#1e4d8c] rounded-2xl rounded-br-none px-3.5 py-2.5 shadow-xl transition text-left max-w-[310px] sm:max-w-[350px]"
+        >
+            <div id="derya-bubble-avatar" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#1e4d8c] shrink-0 bg-white flex items-center justify-center"></div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-xs sm:text-sm text-[#1e4d8c]">Frau Derya</span>
+                    <span id="bubble-level-badge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#edf6f0] text-[#1f6e43]">A1</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-[#1b2232] leading-snug mt-0.5">
+                    Açmak için tıkla • A1–C2 sesli &amp; yazılı sor
+                </p>
+            </div>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. GENİŞLEYEN / TAM EKRAN FRAU DERYA ASİSTAN PENCERESİ              -->
+    <!-- ===================================================================== -->
+    <div id="derya-fullscreen-modal" class="hidden fixed inset-0 z-50 bg-[#1b2232]/70 backdrop-blur-xs p-0 sm:p-4 flex items-center justify-center">
+        <div id="derya-panel-shell" class="modal-expand-in w-full h-full sm:h-[90vh] max-w-4xl margin-ruled-card sm:rounded-2xl flex flex-col overflow-hidden pl-11 sm:pl-16 transition-all duration-200">
+
+            <!-- Üst Bar -->
+            <div class="px-4 sm:px-6 py-3.5 bg-[#fcfaf5]/95 border-b border-[#e5dec9] flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="derya-header-avatar" class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#1e4d8c] shrink-0 bg-white flex items-center justify-center"></div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="font-serif-note text-lg sm:text-xl font-bold text-[#1b2232]">
+                                Frau Derya
+                            </h2>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e8eff8] text-[#1e4d8c]">
+                                Çevrimdışı Yapay Zekâ Asistanı
+                            </span>
+                            <span id="modal-level-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf6f0] text-[#1f6e43]">
+                                Düzey: A1
+                            </span>
+                        </div>
+                        <p class="text-xs text-[#5c6475] truncate">
+                            Varsayılan A1 başlangıç • A1–C2 seviye kontrolü • Yalnızca kullanıcı sesli girişi açık (sesli yanıt yok).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        id="btn-derya-fullscreen"
+                        onclick="toggleDeryaFullscreenMode()"
+                        class="px-3 py-1.5 rounded-lg bg-[#f7f2e7] hover:bg-[#ece3d0] border border-[#e5dec9] text-xs font-bold text-[#1b2232] cursor-pointer"
+                    >
+                        Tam Ekran Büyüt
+                    </button>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#edf6f0] border border-[#cfe5d6] text-xs font-bold text-[#1f6e43]" title="Harici API veya anahtar kullanılmaz">● Tamamen Çevrimdışı</span>
+                    <button
+                        type="button"
+                        id="btn-close-derya-modal"
+                        onclick="closeDeryaModal()"
+                        class="px-3.5 py-1.5 rounded-lg bg-[#b83227] hover:bg-[#96251c] text-white text-xs font-bold cursor-pointer"
+                    >
+                        Küçült / Kapat ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seviye Seçici Bar -->
+            <div class="px-4 sm:px-6 py-2 bg-[#f7f2e7]/90 border-b border-[#e5dec9] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-[#5c6475] mr-1">Seviye:</span>
+                    <button type="button" data-set-level="A1" onclick="handleLevelButtonClick('A1')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#1e4d8c] text-white">A1</button>
+                    <button type="button" data-set-level="A2" onclick="handleLevelButtonClick('A2')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]">A2</button>
+                    <button type="button" data-set-level="B1" onclick="handleLevelButtonClick('B1')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]">B1</button>
+                    <button type="button" data-set-level="B2" onclick="handleLevelButtonClick('B2')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]">B2</button>
+                    <button type="button" data-set-level="C1" onclick="handleLevelButtonClick('C1')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]">C1</button>
+                    <button type="button" data-set-level="C2" onclick="handleLevelButtonClick('C2')" class="level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]">C2</button>
+                </div>
+                <span id="level-desc-text" class="text-[11px] text-[#5c6475]">
+                    A1: Kısa, sade ve temel Türkçe-Almanca anlatım
+                </span>
+            </div>
+
+            <!-- Hızlı Ders & Seviye Komutları -->
+            <div class="px-4 sm:px-6 py-2 bg-[#fcfaf5]/85 border-b border-[#e5dec9] flex items-center gap-2 overflow-x-auto text-xs">
+                <span class="font-bold text-[#5c6475] shrink-0">Hızlı Sor:</span>
+                <button type="button" data-quick-prompt="Ich helfe meinem Bruder cümlesini ve Dativ kuralını anlat." onclick="sendQuickDeryaPrompt('Ich helfe meinem Bruder cümlesini ve Dativ kuralını anlat.')" class="quick-chip px-2.5 py-1 rounded-full bg-[#f7f2e7] hover:bg-[#e8eff8] border border-[#e5dec9] font-semibold text-[#1e4d8c] whitespace-nowrap cursor-pointer">
+                    Dativ Soru (A1)
+                </button>
+                <button type="button" data-quick-prompt="Seviyeyi B1 yap ve für ile mit edatlarının farkını açıkla." onclick="sendQuickDeryaPrompt('Seviyeyi B1 yap ve für ile mit edatlarının farkını açıkla.')" class="quick-chip px-2.5 py-1 rounded-full bg-[#f7f2e7] hover:bg-[#edf6f0] border border-[#e5dec9] font-semibold text-[#1f6e43] whitespace-nowrap cursor-pointer">
+                    Seviyeyi B1 Yap &amp; Edatlar
+                </button>
+                <button type="button" data-quick-prompt="C2 seviyesine çıkar ve lernen fiilini çekimle." onclick="sendQuickDeryaPrompt('C2 seviyesine çıkar ve lernen fiilini çekimle.')" class="quick-chip px-2.5 py-1 rounded-full bg-[#f7f2e7] hover:bg-[#fdf2f0] border border-[#e5dec9] font-semibold text-[#b83227] whitespace-nowrap cursor-pointer">
+                    C2 Seviyesine Çıkar &amp; Fiil Çekimi
+                </button>
+            </div>
+
+            <!-- Sohbet Alanı -->
+            <div id="derya-chat-messages" class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4"></div>
+
+            <!-- Kullanıcı Sesli Giriş (Aç/Kapa) & Yazılı Giriş -->
+            <div class="px-4 sm:px-6 py-3.5 bg-[#fcfaf5] border-t border-[#e5dec9]">
+                <div id="voice-status-bar" class="hidden mb-2 text-xs font-semibold text-[#b83227]"></div>
+                <form id="form-derya-chat" class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <select id="voice-lang-select" aria-label="Sesli Komut Dili" class="px-2.5 py-2.5 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-xs font-bold text-[#1b2232]">
+                            <option value="tr-TR">Mikrofon: TR</option>
+                            <option value="de-DE">Mikrofon: DE</option>
+                        </select>
+                        <button
+                            type="button"
+                            id="btn-voice-toggle"
+                            onclick="toggleVoiceCapture()"
+                            title="Bir kez basınca ses alır, bir kez daha basınca almayı bırakır"
+                            class="px-3.5 py-2.5 rounded-xl bg-[#f7f2e7] hover:bg-[#ece3d0] border border-[#e5dec9] text-xs sm:text-sm font-bold text-[#b83227] flex items-center gap-1.5 cursor-pointer transition"
+                        >
+                            <span id="voice-icon">🎤</span>
+                            <span id="voice-label">Sesli Al</span>
+                        </button>
+                    </div>
+
+                    <textarea
+                        id="derya-prompt-input"
+                        rows="2"
+                        onkeydown="handleDeryaInputKeydown(event)"
+                        placeholder="Frau Derya'ya ders sorusu yaz veya 'seviyeyi B1 yap' / 'C2 seviyesine çıkar' de..."
+                        class="flex-1 px-3.5 py-2 rounded-xl bg-[#f7f2e7] border border-[#e5dec9] text-sm text-[#1b2232] focus:outline-none focus:border-[#1e4d8c] resize-none"
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="btn-derya-send"
+                        class="px-5 py-2.5 rounded-xl bg-[#1e4d8c] hover:bg-[#163969] text-white text-sm font-bold cursor-pointer shrink-0"
+                    >
+                        Gönder →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. KELİME VERİTABANI
+        // =====================================================================
+        const VOCAB_DATA = [
+            { id: 'v1', artikel: 'der', word: 'Apfel', plural: 'die Äpfel', tr: 'elma', cat: 'der', exDe: 'Das Kind isst einen Apfel.', exTr: 'Çocuk bir elma yiyor.', note: 'Akkusativ: einen Apfel' },
+            { id: 'v2', artikel: 'der', word: 'Arzt', plural: 'die Ärzte', tr: 'doktor', cat: 'der', exDe: 'Ich gehe heute zum Arzt.', exTr: 'Bugün doktora gidiyorum.', note: 'zu + dem = zum (Dativ)' },
+            { id: 'v3', artikel: 'der', word: 'Bäcker', plural: 'die Bäcker', tr: 'fırıncı', cat: 'der', exDe: 'Der Bäcker backt einen Kuchen.', exTr: 'Fırıncı bir kek pişiriyor.' },
+            { id: 'v4', artikel: 'der', word: 'Bahnhof', plural: 'die Bahnhöfe', tr: 'tren garı', cat: 'der', exDe: 'Der Lehrer fährt zum Bahnhof.', exTr: 'Öğretmen gara gidiyor.' },
+            { id: 'v5', artikel: 'der', word: 'Ball', plural: 'die Bälle', tr: 'top', cat: 'der', exDe: 'Ihr nehmt den Ball von Uli.', exTr: "Uli'nin topunu alıyorsunuz." },
+            { id: 'v6', artikel: 'der', word: 'Baum', plural: 'die Bäume', tr: 'ağaç', cat: 'der', exDe: 'Das Auto fährt gegen den Baum.', exTr: 'Araba ağaca çarpıyor.' },
+            { id: 'v7', artikel: 'der', word: 'Bleistift', plural: 'die Bleistifte', tr: 'kurşun kalem', cat: 'der', exDe: 'Ich habe einen Bleistift.', exTr: 'Bir kurşun kalemim var.' },
+            { id: 'v8', artikel: 'der', word: 'Brief', plural: 'die Briefe', tr: 'mektup', cat: 'der', exDe: 'Ludwig schreibt einen Brief.', exTr: 'Ludwig bir mektup yazıyor.' },
+            { id: 'v9', artikel: 'der', word: 'Bruder', plural: 'die Brüder', tr: 'erkek kardeş', cat: 'der', exDe: 'Ich kaufe das Geschenk für meinen Bruder.', exTr: 'Hediyeyi erkek kardeşim için alıyorum.' },
+            { id: 'v10', artikel: 'der', word: 'Bus', plural: 'die Busse', tr: 'otobüs', cat: 'der', exDe: 'Sie fährt mit dem Bus nach Ankara.', exTr: "Otobüsle Ankara'ya gidiyor." },
+            { id: 'v11', artikel: 'der', word: 'Chef', plural: 'die Chefs', tr: 'patron, şef', cat: 'der', exDe: 'Unser Chef hat heute Glück.', exTr: 'Şefimizin bugün şansı var.' },
+            { id: 'v12', artikel: 'der', word: 'Fehler', plural: 'die Fehler', tr: 'hata', cat: 'der', exDe: 'Der Schüler schreibt ohne einen Fehler.', exTr: 'Öğrenci hatasız yazıyor.' },
+            { id: 'v13', artikel: 'der', word: 'Fernseher', plural: 'die Fernseher', tr: 'televizyon', cat: 'der', exDe: 'Ich kaufe einen Fernseher.', exTr: 'Bir televizyon satın alıyorum.' },
+            { id: 'v14', artikel: 'der', word: 'Fingerring', plural: 'die Fingerringe', tr: 'yüzük', cat: 'der', exDe: 'Petra findet einen Fingerring.', exTr: 'Petra bir yüzük buluyor.' },
+            { id: 'v15', artikel: 'der', word: 'Fluss', plural: 'die Flüsse', tr: 'nehir', cat: 'der', exDe: 'Wir fahren den Fluss entlang.', exTr: 'Nehir boyunca ilerliyoruz.' },
+            { id: 'v16', artikel: 'der', word: 'Freund', plural: 'die Freunde', tr: 'erkek arkadaş', cat: 'der', exDe: 'Ich spiele mit meinem Freund.', exTr: 'Arkadaşımla oynuyorum.' },
+            { id: 'v17', artikel: 'der', word: 'Füller', plural: 'die Füller', tr: 'dolma kalem', cat: 'der', exDe: 'Hans kauft den Füller.', exTr: 'Hans dolma kalemi alıyor.' },
+            { id: 'v18', artikel: 'der', word: 'Gast', plural: 'die Gäste', tr: 'misafir', cat: 'der', exDe: 'Die Suppe schmeckt dem Gast.', exTr: 'Çorba misafirin hoşuna gidiyor.' },
+            { id: 'v19', artikel: 'der', word: 'Geburtstag', plural: 'die Geburtstage', tr: 'doğum günü', cat: 'der', exDe: 'Ich gratuliere dir zum Geburtstag.', exTr: 'Doğum gününü kutluyorum.' },
+            { id: 'v20', artikel: 'der', word: 'Hund', plural: 'die Hunde', tr: 'köpek', cat: 'der', exDe: 'Der Hund rennt um das Essen herum.', exTr: 'Köpek yemeğin etrafında koşuyor.' },
+            { id: 'v21', artikel: 'der', word: 'Kellner', plural: 'die Kellner', tr: 'garson', cat: 'der', exDe: 'Der Kellner holt die Tasse.', exTr: 'Garson fincanı getiriyor.' },
+            { id: 'v22', artikel: 'der', word: 'Kuchen', plural: 'die Kuchen', tr: 'kek, pasta', cat: 'der', exDe: 'Die Mutter bäckt einen Kuchen.', exTr: 'Anne bir kek pişiriyor.' },
+            { id: 'v23', artikel: 'der', word: 'Kuli', plural: 'die Kulis', tr: 'tükenmez kalem', cat: 'der', exDe: 'Du brauchst einen Kuli.', exTr: 'Bir tükenmez kaleme ihtiyacın var.' },
+            { id: 'v24', artikel: 'der', word: 'Lehrer', plural: 'die Lehrer', tr: 'erkek öğretmen', cat: 'der', exDe: 'Ich höre dem Lehrer zu.', exTr: 'Öğretmeni dinliyorum. (zuhören + Dat.)' },
+            { id: 'v25', artikel: 'der', word: 'Mann', plural: 'die Männer', tr: 'adam, koca', cat: 'der', exDe: 'Der Mann glaubt mir.', exTr: 'Adam bana inanıyor. (glauben + Dat.)' },
+            { id: 'v26', artikel: 'der', word: 'Mantel', plural: 'die Mäntel', tr: 'palto', cat: 'der', exDe: 'Das ist mein Mantel.', exTr: 'Bu benim paltom.' },
+            { id: 'v27', artikel: 'der', word: 'Onkel', plural: 'die Onkel', tr: 'amca, dayı', cat: 'der', exDe: 'Wir waren gestern bei unserem Onkel.', exTr: 'Dün amcamızın/dayımızın yanındaydık.' },
+            { id: 'v28', artikel: 'der', word: 'Opa', plural: 'die Opas', tr: 'dede', cat: 'der', exDe: 'Am Sonntag gehe ich zu meinem Opa.', exTr: 'Pazar günü dedeme gidiyorum.' },
+            { id: 'v29', artikel: 'der', word: 'Park', plural: 'die Parks', tr: 'park', cat: 'der', exDe: 'Der Mann geht durch den Park.', exTr: 'Adam parkın içinden yürüyor.' },
+            { id: 'v30', artikel: 'der', word: 'Regenschirm', plural: 'die Regenschirme', tr: 'şemsiye', cat: 'der', exDe: 'Die Frau braucht einen Regenschirm.', exTr: 'Kadının bir şemsiyeye ihtiyacı var.' },
+            { id: 'v31', artikel: 'der', word: 'Satz', plural: 'die Sätze', tr: 'cümle', cat: 'der', exDe: 'Wir lernen den Satz auswendig.', exTr: 'Cümleyi ezberliyoruz.' },
+            { id: 'v32', artikel: 'der', word: 'Schüler', plural: 'die Schüler', tr: 'erkek öğrenci', cat: 'der', exDe: 'Das Buch gehört dem Schüler.', exTr: 'Kitap öğrenciye ait. (gehören + Dat.)' },
+            { id: 'v33', artikel: 'der', word: 'Sohn', plural: 'die Söhne', tr: 'oğul', cat: 'der', exDe: 'Der Mann fährt zu seinem Sohn.', exTr: 'Adam oğlunun yanına gidiyor.' },
+            { id: 'v34', artikel: 'der', word: 'Stift', plural: 'die Stifte', tr: 'kalem', cat: 'der', exDe: 'Der Stift ist schön.', exTr: 'Kalem güzel.' },
+            { id: 'v35', artikel: 'der', word: 'Tisch', plural: 'die Tische', tr: 'masa', cat: 'der', exDe: 'Wir setzen uns um den Tisch.', exTr: 'Masanın etrafına oturuyoruz.' },
+            { id: 'v36', artikel: 'der', word: 'Vater', plural: 'die Väter', tr: 'baba', cat: 'der', exDe: 'Ich helfe meinem Vater.', exTr: 'Babama yardım ediyorum. (helfen + Dat.)' },
+            { id: 'v37', artikel: 'der', word: 'Wald', plural: 'die Wälder', tr: 'orman', cat: 'der', exDe: 'Lucia geht durch den Wald.', exTr: 'Lucia ormanın içinden yürüyor.' },
+            { id: 'v38', artikel: 'der', word: 'Weg', plural: 'die Wege', tr: 'yol', cat: 'der', exDe: 'Ich fahre Rad den Weg entlang.', exTr: 'Yol boyunca bisiklet sürüyorum.' },
+            { id: 'v39', artikel: 'das', word: 'Abendessen', plural: 'die Abendessen', tr: 'akşam yemeği', cat: 'das', exDe: 'Nach dem Abendessen gehen sie ins Bett.', exTr: 'Akşam yemeğinden sonra yatağa gidiyorlar.' },
+            { id: 'v40', artikel: 'das', word: 'Auto', plural: 'die Autos', tr: 'araba', cat: 'das', exDe: 'Das Auto gehört meinem Vater.', exTr: 'Araba babama ait.' },
+            { id: 'v41', artikel: 'das', word: 'Baby', plural: 'die Babys', tr: 'bebek', cat: 'das', exDe: 'Frau Krüger ist mit ihrem Baby.', exTr: 'Bayan Krüger bebeğiyle birlikte.' },
+            { id: 'v42', artikel: 'das', word: 'Buch', plural: 'die Bücher', tr: 'kitap', cat: 'das', exDe: 'Meine Schwester liest gern ein Buch.', exTr: 'Kız kardeşim severek bir kitap okuyor.' },
+            { id: 'v43', artikel: 'das', word: 'Dorf', plural: 'die Dörfer', tr: 'köy', cat: 'das', exDe: 'Die Bauern kommen aus den Dörfern.', exTr: 'Çiftçiler köylerden geliyor.' },
+            { id: 'v44', artikel: 'das', word: 'Eis', plural: '—', tr: 'dondurma', cat: 'das', exDe: 'Wir möchten Eis.', exTr: 'Dondurma istiyoruz.' },
+            { id: 'v45', artikel: 'das', word: 'Fahrrad', plural: 'die Fahrräder', tr: 'bisiklet', cat: 'das', exDe: 'Er malt ein Fahrrad.', exTr: 'Bir bisiklet çiziyor.' },
+            { id: 'v46', artikel: 'das', word: 'Fenster', plural: 'die Fenster', tr: 'pencere', cat: 'das', exDe: 'Die Frau schaut aus dem Fenster.', exTr: 'Kadın pencereden dışarı bakıyor.' },
+            { id: 'v47', artikel: 'das', word: 'Fleisch', plural: '—', tr: 'et', cat: 'das', exDe: 'Schmeckt dem Vater das Fleisch?', exTr: 'Babanın et hoşuna gidiyor mu?' },
+            { id: 'v48', artikel: 'das', word: 'Geld', plural: '—', tr: 'para', cat: 'das', exDe: 'Bis Freitag musst du das Geld mitbringen.', exTr: 'Cuma gününe kadar parayı getirmelisin.' },
+            { id: 'v49', artikel: 'das', word: 'Geschenk', plural: 'die Geschenke', tr: 'hediye', cat: 'das', exDe: 'Ich danke dir für das Geschenk.', exTr: 'Hediye için sana teşekkür ediyorum.' },
+            { id: 'v50', artikel: 'das', word: 'Glas', plural: 'die Gläser', tr: 'bardak', cat: 'das', exDe: 'Er trinkt Wasser aus dem Glas.', exTr: 'Bardaktan su içiyor.' },
+            { id: 'v51', artikel: 'das', word: 'Haus', plural: 'die Häuser', tr: 'ev', cat: 'das', exDe: 'Ich bin heute zu Hause.', exTr: 'Bugün evdeyim.' },
+            { id: 'v52', artikel: 'das', word: 'Heft', plural: 'die Hefte', tr: 'defter', cat: 'das', exDe: 'Ich kann ohne Heft nicht Hausaufgabe machen.', exTr: 'Deftersiz ödev yapamam.' },
+            { id: 'v53', artikel: 'das', word: 'Hemd', plural: 'die Hemden', tr: 'gömlek', cat: 'das', exDe: 'Das Hemd passt ihm nicht.', exTr: 'Gömlek ona (beden olarak) uymuyor.' },
+            { id: 'v54', artikel: 'das', word: 'Kind', plural: 'die Kinder', tr: 'çocuk', cat: 'das', exDe: 'Die Mutter hilft dem Kind.', exTr: 'Anne çocuğa yardım ediyor.' },
+            { id: 'v55', artikel: 'das', word: 'Kino', plural: 'die Kinos', tr: 'sinema', cat: 'das', exDe: 'Ich gehe ins Kino.', exTr: 'Sinemaya gidiyorum. (in + das = ins)' },
+            { id: 'v56', artikel: 'das', word: 'Kleid', plural: 'die Kleider', tr: 'elbise', cat: 'das', exDe: 'Das Kleid steht der Frau.', exTr: 'Elbise kadına çok yakışıyor.' },
+            { id: 'v57', artikel: 'das', word: 'Lied', plural: 'die Lieder', tr: 'şarkı', cat: 'das', exDe: 'Karin singt das Lied.', exTr: 'Karin şarkıyı söylüyor.' },
+            { id: 'v58', artikel: 'das', word: 'Mädchen', plural: 'die Mädchen', tr: 'kız çocuk', cat: 'das', exDe: 'Der Mann liebt das Mädchen.', exTr: 'Adam kız çocuğu seviyor.' },
+            { id: 'v59', artikel: 'das', word: 'Wasser', plural: '—', tr: 'su', cat: 'das', exDe: 'Ich kann ohne Wasser nicht leben.', exTr: 'Susuz yaşayamam.' },
+            { id: 'v60', artikel: 'das', word: 'Wörterbuch', plural: 'die Wörterbücher', tr: 'sözlük', cat: 'das', exDe: 'Ich brauche ein Wörterbuch für meine Schule.', exTr: 'Okulum için bir sözlüğe ihtiyacım var.' },
+            { id: 'v61', artikel: 'das', word: 'Zimmer', plural: 'die Zimmer', tr: 'oda', cat: 'das', exDe: 'Der Lehrer geht aus dem Zimmer.', exTr: 'Öğretmen odadan çıkıyor.' },
+            { id: 'v62', artikel: 'die', word: 'Arbeit', plural: 'die Arbeiten', tr: 'iş, çalışma', cat: 'die', exDe: 'Nach der Arbeit spielen die Kinder.', exTr: 'İşten sonra çocuklar oynuyor.' },
+            { id: 'v63', artikel: 'die', word: 'Bank', plural: 'die Banken / Bänke', tr: 'banka / bank', cat: 'die', exDe: 'Ich wohne der Bank gegenüber.', exTr: 'Bankanın karşısında oturuyorum.' },
+            { id: 'v64', artikel: 'die', word: 'Bibliothek', plural: 'die Bibliotheken', tr: 'kütüphane', cat: 'die', exDe: 'Ich gehe ohne meinen Bruder in die Bibliothek.', exTr: 'Erkek kardeşim olmadan kütüphaneye gidiyorum.' },
+            { id: 'v65', artikel: 'die', word: 'Blume', plural: 'die Blumen', tr: 'çiçek', cat: 'die', exDe: 'Er bringt ihr Blumen.', exTr: 'Ona çiçek getiriyor.' },
+            { id: 'v66', artikel: 'die', word: 'Diät', plural: 'die Diäten', tr: 'diyet', cat: 'die', exDe: 'Sylvia macht eine Diät.', exTr: 'Sylvia diyet yapıyor.' },
+            { id: 'v67', artikel: 'die', word: 'Ecke', plural: 'die Ecken', tr: 'köşe', cat: 'die', exDe: 'Er geht um die Ecke.', exTr: 'Köşeyi dönüyor.' },
+            { id: 'v68', artikel: 'die', word: 'Familie', plural: 'die Familien', tr: 'aile', cat: 'die', exDe: 'Das ist Herr Krüger mit seiner Familie.', exTr: 'Bu ailesiyle birlikte Bay Krüger.' },
+            { id: 'v69', artikel: 'die', word: 'Flasche', plural: 'die Flaschen', tr: 'şişe', cat: 'die', exDe: 'Mein Vater trinkt eine Flasche Wasser.', exTr: 'Babam bir şişe su içiyor.' },
+            { id: 'v70', artikel: 'die', word: 'Frau', plural: 'die Frauen', tr: 'kadın, eş', cat: 'die', exDe: 'Ich helfe der Frau.', exTr: 'Kadına yardım ediyorum.' },
+            { id: 'v71', artikel: 'die', word: 'Freundin', plural: 'die Freundinnen', tr: 'kız arkadaş', cat: 'die', exDe: 'Ich kaufe ein Geschenk für meine Freundin.', exTr: 'Kız arkadaşıma hediye alıyorum.' },
+            { id: 'v72', artikel: 'die', word: 'Hausarbeit', plural: 'die Hausarbeiten', tr: 'ev işi', cat: 'die', exDe: 'Ich helfe meiner Mutter bei der Hausarbeit.', exTr: 'Anneme ev işinde yardım ediyorum.' },
+            { id: 'v73', artikel: 'die', word: 'Hose', plural: 'die Hosen', tr: 'pantolon', cat: 'die', exDe: 'Die Hose passt der Frau.', exTr: 'Pantolon kadına (beden olarak) uyuyor.' },
+            { id: 'v74', artikel: 'die', word: 'Katze', plural: 'die Katzen', tr: 'kedi', cat: 'die', exDe: 'Die Katze springt vom Dach.', exTr: 'Kedi çatıdan atlıyor.' },
+            { id: 'v75', artikel: 'die', word: 'Kette', plural: 'die Ketten', tr: 'kolye', cat: 'die', exDe: 'Die Kette ist aus Gold.', exTr: 'Kolye altından.' },
+            { id: 'v76', artikel: 'die', word: 'Klasse', plural: 'die Klassen', tr: 'sınıf', cat: 'die', exDe: 'Ich mache Kuchen für meine Klasse.', exTr: 'Sınıfım için kek yapıyorum.' },
+            { id: 'v77', artikel: 'die', word: 'Krawatte', plural: 'die Krawatten', tr: 'kravat', cat: 'die', exDe: 'Diese Krawatte steht dir nicht gut.', exTr: 'Bu kravat sana pek yakışmamış.' },
+            { id: 'v78', artikel: 'die', word: 'Lehrerin', plural: 'die Lehrerinnen', tr: 'kadın öğretmen', cat: 'die', exDe: 'Ich danke der Lehrerin.', exTr: 'Kadın öğretmene teşekkür ediyorum.' },
+            { id: 'v79', artikel: 'die', word: 'Mutter', plural: 'die Mütter', tr: 'anne', cat: 'die', exDe: 'Die Mutter bäckt einen Kuchen.', exTr: 'Anne bir kek pişiriyor.' },
+            { id: 'v80', artikel: 'die', word: 'Mütze', plural: 'die Mützen', tr: 'bere, şapka', cat: 'die', exDe: 'Nehmt ihr für sie die Mütze?', exTr: 'Onun için bereyi alıyor musunuz?' },
+            { id: 'v81', artikel: 'die', word: 'Pizza', plural: 'die Pizzas', tr: 'pizza', cat: 'die', exDe: 'Wir essen die Pizza.', exTr: 'Pizzayı yiyoruz.' },
+            { id: 'v82', artikel: 'die', word: 'Prüfung', plural: 'die Prüfungen', tr: 'sınav', cat: 'die', exDe: 'Du darfst bei der Prüfung nicht sprechen.', exTr: 'Sınavda konuşamazsın.' },
+            { id: 'v83', artikel: 'die', word: 'Schule', plural: 'die Schulen', tr: 'okul', cat: 'die', exDe: 'Ich gehe zur Schule.', exTr: 'Okula gidiyorum. (zu + der = zur)' },
+            { id: 'v84', artikel: 'die', word: 'Schwester', plural: 'die Schwestern', tr: 'kız kardeş', cat: 'die', exDe: 'Meine Schwester liest gern.', exTr: 'Kız kardeşim okumayı sever.' },
+            { id: 'v85', artikel: 'die', word: 'Sprache', plural: 'die Sprachen', tr: 'dil', cat: 'die', exDe: 'Wir können durch die Wörter eine Sprache lernen.', exTr: 'Kelimeler aracılığıyla bir dil öğrenebiliriz.' },
+            { id: 'v86', artikel: 'die', word: 'Straße', plural: 'die Straßen', tr: 'cadde, sokak', cat: 'die', exDe: 'Wir gehen die Straße entlang.', exTr: 'Cadde boyunca yürüyoruz.' },
+            { id: 'v87', artikel: 'die', word: 'Suppe', plural: 'die Suppen', tr: 'çorba', cat: 'die', exDe: 'Die Hausfrau kocht eine Suppe.', exTr: 'Ev hanımı bir çorba pişiriyor.' },
+            { id: 'v88', artikel: 'die', word: 'Tafel', plural: 'die Tafeln', tr: 'tahta', cat: 'die', exDe: 'Die Schülerin putzt die Tafel.', exTr: 'Kız öğrenci tahtayı siliyor.' },
+            { id: 'v89', artikel: 'die', word: 'Tante', plural: 'die Tanten', tr: 'teyze, hala', cat: 'die', exDe: 'Meine Tante kennt einen Mann.', exTr: 'Teyzem/halam bir adam tanıyor.' },
+            { id: 'v90', artikel: 'die', word: 'Tasche', plural: 'die Taschen', tr: 'çanta, fincan', cat: 'die', exDe: 'Ich kaufe die Tasche.', exTr: 'Çantayı satın alıyorum.' },
+            { id: 'v91', artikel: 'die', word: 'Tochter', plural: 'die Töchter', tr: 'kız evlat', cat: 'die', exDe: 'Kaufst du der Tochter eine Puppe?', exTr: 'Kız çocuğuna oyuncak bebek alıyor musun?' },
+            { id: 'v92', artikel: 'die', word: 'Tür', plural: 'die Türen', tr: 'kapı', cat: 'die', exDe: 'Ich sehe die Tür.', exTr: 'Kapıyı görüyorum.' },
+            { id: 'v93', artikel: 'die', word: 'Zeitung', plural: 'die Zeitungen', tr: 'gazete', cat: 'die', exDe: 'Mein Vater liest eine Zeitung.', exTr: 'Babam bir gazete okuyor.' },
+            { id: 'v94', artikel: 'die', word: 'Zigarette', plural: 'die Zigaretten', tr: 'sigara', cat: 'die', exDe: 'Er raucht eine Zigarette.', exTr: 'Bir sigara içiyor.' },
+            { id: 'v95', artikel: 'die (Pl.)', word: 'Eltern', plural: 'die Eltern', tr: 'ebeveynler', cat: 'pl', exDe: 'Unsere Eltern wohnen hier.', exTr: 'Annemiz ve babamız burada yaşıyor.' },
+            { id: 'v96', artikel: 'die (Pl.)', word: 'Ferien', plural: 'die Ferien', tr: 'tatil', cat: 'pl', exDe: 'Seit den Ferien ist Paul fleißig.', exTr: 'Tadilden beri Paul çalışkan.' },
+            { id: 'v97', artikel: 'die (Pl.)', word: 'Geschwister', plural: 'die Geschwister', tr: 'kardeşler', cat: 'pl', exDe: 'Elvira hat keine Geschwister.', exTr: "Elvira'nın hiç kardeşi yok." },
+            { id: 'v98', artikel: 'die (Pl.)', word: 'Kinder', plural: 'die Kinder', tr: 'çocuklar', cat: 'pl', exDe: 'Die Kinder spielen mit ihren Eltern.', exTr: 'Çocuklar anne-babalarıyla oynuyor.' },
+            { id: 'v99', artikel: 'die (Pl.)', word: 'Leute', plural: 'die Leute', tr: 'insanlar', cat: 'pl', exDe: 'Karin versteht manche Leute nicht.', exTr: 'Karin bazı insanları anlamıyor.' },
+            { id: 'v100', artikel: 'die (Pl.)', word: 'Wörter', plural: 'die Wörter', tr: 'kelimeler', cat: 'pl', exDe: 'Wir lernen viele neue Wörter.', exTr: 'Birçok yeni kelime öğreniyoruz.' },
+            { id: 'n1', artikel: 'der', word: 'Bauer', plural: 'die Bauern', tr: 'çiftçi (N-Dekl.)', cat: 'ndek', exDe: 'Die Pferde gehorchen dem Bauern.', exTr: 'Atlar çiftçiye itaat ediyor. (Dat: dem Bauern)' },
+            { id: 'n2', artikel: 'der', word: 'Elefant', plural: 'die Elefanten', tr: 'fil (N-Dekl.)', cat: 'ndek', exDe: 'Wir sehen den Elefanten.', exTr: 'Fili görüyoruz. (Akk/Dat: -en)' },
+            { id: 'n3', artikel: 'der', word: 'Franzose', plural: 'die Franzosen', tr: 'Fransız (N-Dekl.)', cat: 'ndek', exDe: 'Das Auto gehört dem Franzosen.', exTr: 'Araba Fransıza ait.' },
+            { id: 'n4', artikel: 'der', word: 'Hase', plural: 'die Hasen', tr: 'tavşan (N-Dekl.)', cat: 'ndek', exDe: 'Der Hase läuft den Wald entlang.', exTr: 'Tavşan orman boyunca koşuyor.' },
+            { id: 'n5', artikel: 'der', word: 'Herr', plural: 'die Herren', tr: 'bay, bey (N-Dekl.)', cat: 'ndek', exDe: 'Der Rechtsanwalt glaubt dem Herrn.', exTr: 'Avukat beye inanıyor. (Dat: dem Herrn)' },
+            { id: 'n6', artikel: 'der', word: 'Junge', plural: 'die Jungen', tr: 'erkek çocuk (N-Dekl.)', cat: 'ndek', exDe: 'Die Mutter ruft den Jungen.', exTr: 'Anne erkek çocuğu çağırıyor.' },
+            { id: 'n7', artikel: 'der', word: 'Kamerad', plural: 'die Kameraden', tr: 'arkadaş (N-Dekl.)', cat: 'ndek', exDe: 'Die Schüler begegnen dem Kameraden.', exTr: 'Öğrenciler arkadaşla karşılaşıyor.' },
+            { id: 'n8', artikel: 'der', word: 'Löwe', plural: 'die Löwen', tr: 'aslan (N-Dekl.)', cat: 'ndek', exDe: 'Der Löwe nähert sich dem Menschen.', exTr: 'Aslan insana yaklaşıyor.' },
+            { id: 'n9', artikel: 'der', word: 'Mensch', plural: 'die Menschen', tr: 'insan (N-Dekl.)', cat: 'ndek', exDe: 'Wir helfen dem Menschen.', exTr: 'İnsana yardım ediyoruz.' },
+            { id: 'n10', artikel: 'der', word: 'Nachbar', plural: 'die Nachbarn', tr: 'komşu (N-Dekl.)', cat: 'ndek', exDe: 'Er hilft dem Nachbarn.', exTr: 'Komşuya yardım ediyor.' },
+            { id: 'n11', artikel: 'der', word: 'Polizist', plural: 'die Polizisten', tr: 'polis (N-Dekl.)', cat: 'ndek', exDe: 'Der Fußgänger fragt einen Polizisten.', exTr: 'Yaya bir polise soruyor.' },
+            { id: 'n12', artikel: 'der', word: 'Student', plural: 'die Studenten', tr: 'üniversite öğrencisi (N-Dekl.)', cat: 'ndek', exDe: 'Der Kuchen schmeckt dem Studenten.', exTr: 'Kek öğrencinin hoşuna gidiyor.' },
+            { id: 'n13', artikel: 'der', word: 'Türke', plural: 'die Türken', tr: 'Türk (N-Dekl.)', cat: 'ndek', exDe: 'Ich glaube dem Türken.', exTr: 'Türke inanıyorum.' },
+            { id: 'n14', artikel: 'das', word: 'Herz', plural: 'die Herzen', tr: 'kalp (N-Dekl. İstisna)', cat: 'ndek', exDe: 'Das liegt mir am Herzen.', exTr: 'Bu benim için çok önemli.' }
+        ];
+
+        // =====================================================================
+        // 2. ALIŞTIRMALAR
+        // =====================================================================
+        const EXERCISE_BANK = [
+            { id: 'q1', topic: 'akk-dat-artikel', tag: 'Akkusativ Artikel', type: 'mcq', prompt: 'Hans kauft ___ Füller. (m)', hint: 'kaufen + Akkusativ (der → den / einen)', options: ['einen', 'einem', 'ein', 'eine'], answer: 'einen', exp: 'kaufen Akkusativ alır; eril (m) belirsiz artikel Akkusativ\'de "einen" olur.' },
+            { id: 'q2', topic: 'akk-dat-artikel', tag: 'Dativ Artikel', type: 'mcq', prompt: 'Ich helfe ___ Mann. (m)', hint: 'helfen + Dativ (der → dem)', options: ['dem', 'den', 'der', 'die'], answer: 'dem', exp: 'helfen Dativ alır; eril (m) isimlerde belirli artikel Dativ\'de "dem" olur.' },
+            { id: 'q3', topic: 'akk-dat-artikel', tag: 'Dativ Çoğul', type: 'write', prompt: 'Die Mutter hilft den ___ . (Kinder)', hint: 'Dativ çoğulda isimlere genelde "-n" eklenir.', answer: 'Kindern', exp: 'Dativ çoğulda "die Kinder" → "den Kindern" şekline dönüşür.' },
+            { id: 'q4', topic: 'praepositionen', tag: 'Akkusativ Edat (für)', type: 'mcq', prompt: 'Ich kaufe das Geschenk ___ meinen Bruder.', hint: 'für her zaman Akkusativ alır.', options: ['für', 'mit', 'zu', 'bei'], answer: 'für', exp: '"für" edatı her zaman Akkusativ gerektirir: für meinen Bruder.' },
+            { id: 'q5', topic: 'praepositionen', tag: 'Dativ Edat (mit)', type: 'mcq', prompt: 'Sie fährt ___ dem Bus nach Ankara.', hint: 'mit her zaman Dativ alır.', options: ['mit', 'durch', 'für', 'ohne'], answer: 'mit', exp: '"mit" Dativ alır: mit dem Bus.' },
+            { id: 'q6', topic: 'praepositionen', tag: 'Dativ Edat (zu)', type: 'write', prompt: 'Ich gehe ___ Arzt. (zu + dem)', hint: 'zu + dem birleşik biçimini yaz.', answer: 'zum', exp: 'zu + dem = zum (Dativ).' },
+            { id: 'q7', topic: 'praepositionen', tag: 'Akkusativ Edat (ohne)', type: 'tf', prompt: '„ohne“ edatı kendisinden sonra gelen ismi Dativ yapar.', hint: 'f-u-d-o-g-e-b kuralını hatırla.', options: ['Richtig', 'Falsch'], answer: 'Falsch', exp: 'Falsch! "ohne" Akkusativ alan edatlardandır (ohne meinen Bruder).' },
+            { id: 'q8', topic: 'praepositionen', tag: 'Dativ Edat (aus)', type: 'mcq', prompt: 'Er kommt ___ der Schweiz. (Woher?)', hint: 'Ülke/köken bildiren "aus" Dativ alır.', options: ['aus', 'durch', 'für', 'gegen'], answer: 'aus', exp: '"aus" Dativ alır ve "Woher?" (Nereden?) sorusuna yanıt verir.' },
+            { id: 'q9', topic: 'verben', tag: 'Dativ Fiil', type: 'mcq', prompt: 'Das Buch ___ dem Schüler.', hint: 'Kime ait olduğunu anlatan Dativ fiil.', options: ['gehört', 'kauft', 'sieht', 'ruft'], answer: 'gehört', exp: 'gehören Dativ alır: Das Buch gehört dem Schüler (Kitap öğrenciye ait).' },
+            { id: 'q10', topic: 'verben', tag: 'Dativ Fiil', type: 'tf', prompt: '„danken“ ve „zuhören“ fiilleri Dativ nesne alır.', hint: 'mit Person Dativ fiillerini düşün.', options: ['Richtig', 'Falsch'], answer: 'Richtig', exp: 'Doğru! Ich danke der Lehrerin. / Ich höre dem Lehrer zu.' },
+            { id: 'q11', topic: 'pronomen', tag: 'Personalpronomen', type: 'mcq', prompt: 'Wie geht es ___? (du → Dativ)', hint: 'gehen (iyi olmak) + Dativ şahıs zamiri.', options: ['dir', 'dich', 'du', 'ihm'], answer: 'dir', exp: '"Wie geht es dir?" kalıbında "du" zamirinin Dativ hali "dir"dir.' },
+            { id: 'q12', topic: 'pronomen', tag: 'Personalpronomen', type: 'write', prompt: 'Kennst du den Mann? – Ja, ich kenne ___ . (er → Akk.)', hint: 'er zamirinin Akkusativ hali.', answer: 'ihn', exp: 'er (Nominativ) → ihn (Akkusativ).' },
+            { id: 'q13', topic: 'pronomen', tag: 'İyelik Zamiri (Dativ)', type: 'mcq', prompt: 'Das ist Herr Krüger mit ___ Frau. (die)', hint: 'Dativ dişil (die → der) iyelik zamiri.', options: ['seiner', 'seinen', 'seinem', 'seine'], answer: 'seiner', exp: 'Herr Krüger (er → sein-) + die Frau (Dat. der → -er) = seiner Frau.' },
+            { id: 'q14', topic: 'ndek', tag: 'N-Deklination', type: 'mcq', prompt: 'Der Fußgänger fragt einen ___ .', hint: 'Polizist bir N-Deklination ismidir.', options: ['Polizisten', 'Polizist', 'Polizister', 'Poliziste'], answer: 'Polizisten', exp: 'Polizist Akkusativ ve Dativ\'de "-en" eki alır: einen Polizisten.' },
+            { id: 'q15', topic: 'ndek', tag: 'N-Deklination', type: 'write', prompt: 'Er hilft dem ___ . (Nachbar)', hint: 'Nachbar kelimesinin Dativ tekil biçimi.', answer: 'Nachbarn', exp: 'der Nachbar → dem Nachbarn.' }
+        ];
+
+        // =====================================================================
+        // 3. KULLANICI HESABI & YEREL KAYIT (ÖN YÜKLÜ HESAP YOK)
+        // =====================================================================
+        const USERS_KEY = 'frau_derya_heft_users_v1';
+        const ACTIVE_USER_KEY = 'frau_derya_heft_active_user_v1';
+
+        let currentUser = null;
+        let currentDeck = [];
+        let cardIndex = 0;
+        let isCardFlipped = false;
+
+        let activeQuestions = [];
+        let currentQIndex = 0;
+        let sessionScore = 0;
+        let currentQuestionAnswered = false;
+
+        function readUsers() {
+            try {
+                const raw = localStorage.getItem(USERS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function writeUsers(users) {
+            try {
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            } catch (e) {}
+        }
+
+        function persistCurrentUser() {
+            if (!currentUser) return;
+            const users = readUsers();
+            const idx = users.findIndex(u => u.id === currentUser.id);
+            if (idx >= 0) users[idx] = currentUser;
+            else users.push(currentUser);
+            writeUsers(users);
+            updateStatsHeader();
+            updateMissedBadge();
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatDeryaMarkdown(text) {
+            const lines = String(text ?? '').split('\n');
+            const out = [];
+            let i = 0;
+
+            const inlineFormat = (s) => {
+                let h = escapeHtml(s);
+                h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                h = h.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+                h = h.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[#efe8d8] font-mono-code text-xs">$1</code>');
+                return h;
+            };
+
+            while (i < lines.length) {
+                const line = lines[i];
+
+                if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+                    const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+                    const headers = parseRow(line);
+                    i += 2;
+                    const rows = [];
+                    while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+                        rows.push(parseRow(lines[i]));
+                        i++;
+                    }
+                    out.push(
+                        `<div class="my-2.5 overflow-x-auto"><table class="w-full text-xs border-collapse border border-[#e5dec9] bg-[#f7f2e7] rounded-lg overflow-hidden">` +
+                        `<thead><tr class="bg-[#e8eff8] text-[#1e4d8c]">${headers.map(h => `<th class="px-3 py-2 text-left font-bold border border-[#e5dec9]">${inlineFormat(h)}</th>`).join('')}</tr></thead>` +
+                        `<tbody>${rows.map(r => `<tr>${r.map(c => `<td class="px-3 py-1.5 border border-[#e5dec9]">${inlineFormat(c)}</td>`).join('')}</tr>`).join('')}</tbody>` +
+                        `</table></div>`
+                    );
+                    continue;
+                }
+
+                if (/^\s*[•*-]\s+/.test(line)) {
+                    const items = [];
+                    while (i < lines.length && /^\s*[•*-]\s+/.test(lines[i])) {
+                        items.push(lines[i].replace(/^\s*[•*-]\s+/, ''));
+                        i++;
+                    }
+                    out.push(`<ul class="my-1.5 space-y-1 list-disc pl-5">${items.map(it => `<li>${inlineFormat(it)}</li>`).join('')}</ul>`);
+                    continue;
+                }
+
+                if (!line.trim()) {
+                    out.push('<div class="h-2"></div>');
+                    i++;
+                    continue;
+                }
+
+                out.push(`<p class="my-0.5">${inlineFormat(line)}</p>`);
+                i++;
+            }
+
+            return out.join('');
+        }
+
+        function createEmptyProgress() {
+            return {
+                xp: 0,
+                known: [],
+                review: [],
+                starred: [],
+                missedQIds: [],
+                note: ''
+            };
+        }
+
+        function showAuthMessage(msg, type = 'error') {
+            const box = document.getElementById('auth-message');
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            box.className = type === 'success'
+                ? 'mb-4 rounded-lg px-3.5 py-2.5 text-xs font-semibold border bg-[#edf6f0] border-[#b8dcc5] text-[#1f6e43]'
+                : 'mb-4 rounded-lg px-3.5 py-2.5 text-xs font-semibold border bg-[#fdf2f0] border-[#e0a7a2] text-[#b83227]';
+        }
+
+        function clearAuthMessage() {
+            const box = document.getElementById('auth-message');
+            if (!box) return;
+            box.textContent = '';
+            box.classList.add('hidden');
+        }
+
+        function setAuthMode(mode) {
+            clearAuthMessage();
+            const loginTab = document.getElementById('auth-tab-login');
+            const regTab = document.getElementById('auth-tab-register');
+            const loginForm = document.getElementById('form-login');
+            const regForm = document.getElementById('form-register');
+
+            if (mode === 'register') {
+                regTab.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9] cursor-pointer';
+                loginTab.className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-[#5c6475] hover:text-[#1b2232] cursor-pointer';
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+            } else {
+                loginTab.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9] cursor-pointer';
+                regTab.className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-[#5c6475] hover:text-[#1b2232] cursor-pointer';
+                regForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        function renderSavedAccounts() {
+            const box = document.getElementById('saved-accounts-box');
+            const list = document.getElementById('saved-accounts-list');
+            if (!box || !list) return;
+            const users = readUsers();
+            if (!users.length) {
+                box.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = users.map(u => `
+                <button
+                    type="button"
+                    data-uid="${escapeHtml(u.id)}"
+                    class="saved-acc-btn px-3 py-1.5 rounded-lg bg-[#fcfaf5] hover:bg-[#ece4d2] border border-[#e5dec9] text-xs font-semibold text-[#1b2232] cursor-pointer"
+                >
+                    ${escapeHtml(u.name)} <span class="font-mono-code text-[11px] text-[#5c6475]">@${escapeHtml(u.username)}</span>
+                </button>
+            `).join('');
+
+            list.querySelectorAll('.saved-acc-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = readUsers().find(u => u.id === btn.dataset.uid);
+                    if (target) {
+                        document.getElementById('login-identifier').value = target.username;
+                        document.getElementById('login-pin').focus();
+                        showAuthMessage(`@${target.username} hesabı seçildi. PIN/Şifreni girip deftere girebilirsin.`, 'success');
+                    }
+                });
+            });
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            clearAuthMessage();
+            const username = (document.getElementById('login-identifier')?.value || '').trim().toLowerCase();
+            const pin = (document.getElementById('login-pin')?.value || '').trim();
+
+            if (!username || !pin) {
+                showAuthMessage('Lütfen kullanıcı adı ve PIN/şifre gir.');
+                return;
+            }
+
+            const users = readUsers();
+            if (!users.length) {
+                showAuthMessage('Henüz kayıtlı hesap yok. "Kaydol" sekmesinden kendi hesabını oluştur.');
+                return;
+            }
+
+            const found = users.find(u => u.username.toLowerCase() === username && u.pin === pin);
+            if (!found) {
+                showAuthMessage('Kullanıcı adı veya PIN/şifre hatalı.');
+                return;
+            }
+
+            activateUser(found);
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            clearAuthMessage();
+            const name = (document.getElementById('reg-name')?.value || '').trim();
+            const username = (document.getElementById('reg-username')?.value || '').trim();
+            const pin = (document.getElementById('reg-pin')?.value || '').trim();
+            const kelas = (document.getElementById('reg-class')?.value || '').trim() || 'Kişisel Defter';
+
+            if (!name || !username || pin.length < 4) {
+                showAuthMessage('Ad soyad, kullanıcı adı ve en az 4 karakterlik PIN/şifre gerekli.');
+                return;
+            }
+
+            const users = readUsers();
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showAuthMessage(`"${username}" kullanıcı adı zaten kayıtlı.`);
+                return;
+            }
+
+            const newUser = {
+                id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                name,
+                username,
+                pin,
+                kelas,
+                progress: createEmptyProgress()
+            };
+
+            users.push(newUser);
+            writeUsers(users);
+            renderSavedAccounts();
+            document.getElementById('form-register')?.reset();
+            activateUser(newUser);
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            try {
+                localStorage.removeItem(ACTIVE_USER_KEY);
+            } catch (e) {}
+            document.getElementById('view-app')?.classList.add('hidden');
+            document.getElementById('view-app')?.classList.remove('flex');
+            document.getElementById('view-login')?.classList.remove('hidden');
+            renderSavedAccounts();
+        }
+
+        function activateUser(user) {
+            if (!user.progress) user.progress = createEmptyProgress();
+            user.progress.xp = Number(user.progress.xp) || 0;
+            user.progress.known = Array.isArray(user.progress.known) ? user.progress.known : [];
+            user.progress.review = Array.isArray(user.progress.review) ? user.progress.review : [];
+            user.progress.starred = Array.isArray(user.progress.starred) ? user.progress.starred : [];
+            user.progress.missedQIds = Array.isArray(user.progress.missedQIds) ? user.progress.missedQIds : [];
+            user.progress.note = typeof user.progress.note === 'string' ? user.progress.note : '';
+
+            currentUser = user;
+            try {
+                localStorage.setItem(ACTIVE_USER_KEY, user.id);
+            } catch (e) {}
+
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-app').classList.remove('hidden');
+            document.getElementById('view-app').classList.add('flex');
+
+            document.getElementById('display-name').textContent = currentUser.name;
+            document.getElementById('display-meta').textContent = `${currentUser.username} • ${currentUser.kelas}`;
+            document.getElementById('welcome-student-name').textContent = currentUser.name;
+            document.getElementById('welcome-account-badge').textContent = `${currentUser.username} • ${currentUser.kelas}`;
+
+            const noteArea = document.getElementById('personal-study-note');
+            if (noteArea) noteArea.value = currentUser.progress.note;
+            const noteStatus = document.getElementById('personal-note-status');
+            if (noteStatus) noteStatus.textContent = '';
+
+            updateStatsHeader();
+            updateMissedBadge();
+            rebuildCardDeck();
+            startExerciseSet('all', 'all', false);
+            renderDictList();
+            setTab('welcome');
+            ensureDeryaIntroMessage();
+        }
+
+        function savePersonalNote() {
+            if (!currentUser) return;
+            const noteArea = document.getElementById('personal-study-note');
+            const statusEl = document.getElementById('personal-note-status');
+            currentUser.progress.note = noteArea ? noteArea.value : '';
+            persistCurrentUser();
+            if (statusEl) {
+                statusEl.textContent = '✓ Defter notun kaydedildi.';
+            }
+        }
+
+        function setTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`tab-${name}`)?.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === name;
+                btn.classList.toggle('bg-[#1e4d8c]', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-[#f7f2e7]', !active);
+            });
+        }
+
+        function updateStatsHeader() {
+            if (!currentUser) return;
+            const p = currentUser.progress || createEmptyProgress();
+            const xp = document.getElementById('stat-xp'); if (xp) xp.textContent = p.xp || 0;
+            const known = document.getElementById('stat-known'); if (known) known.textContent = (p.known || []).length;
+            const starred = document.getElementById('stat-starred'); if (starred) starred.textContent = (p.starred || []).length;
+        }
+
+        function updateMissedBadge() {
+            const el = document.getElementById('missed-count-badge');
+            if (el) el.textContent = currentUser?.progress?.missedQIds?.length || 0;
+        }
+
+        function rebuildCardDeck() {
+            const filter = document.getElementById('deck-filter')?.value || 'all';
+            currentDeck = VOCAB_DATA.filter(item => {
+                if (filter === 'all') return true;
+                if (filter === 'starred') return currentUser?.progress?.starred?.includes(item.id);
+                return item.cat === filter;
+            });
+            cardIndex = 0; isCardFlipped = false;
+            renderCard();
+        }
+
+        function renderCard() {
+            const card = currentDeck[cardIndex];
+            const counter = document.getElementById('card-counter');
+            if (counter) counter.textContent = currentDeck.length ? `${cardIndex + 1} / ${currentDeck.length}` : '0 / 0';
+            if (!card) return;
+            const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value || ''; };
+            put('card-badge', card.artikel); put('card-german-word', `${card.artikel} ${card.word}`);
+            put('card-plural-info', card.plural); put('card-category-label', card.note || 'İsim • Defter Notu');
+            put('card-tr-meaning', card.tr); put('card-example-de', card.exDe); put('card-example-tr', card.exTr);
+            put('card-grammar-note', card.note); put('card-mastered-badge', currentUser?.progress?.known?.includes(card.id) ? '✓ Öğrenildi' : '');
+            const star = document.getElementById('btn-card-star'); if (star) star.textContent = currentUser?.progress?.starred?.includes(card.id) ? '★' : '☆';
+            document.getElementById('flashcard-inner')?.classList.toggle('is-flipped', isCardFlipped);
+        }
+
+        function toggleFlipCard() { if (!currentDeck.length) return; isCardFlipped = !isCardFlipped; renderCard(); }
+        function nextCard() { if (!currentDeck.length) return; cardIndex = (cardIndex + 1) % currentDeck.length; isCardFlipped = false; renderCard(); }
+        function prevCard() { if (!currentDeck.length) return; cardIndex = (cardIndex - 1 + currentDeck.length) % currentDeck.length; isCardFlipped = false; renderCard(); }
+        function toggleStarCurrentCard(event) {
+            event?.stopPropagation(); if (!currentUser || !currentDeck.length) return;
+            const id = currentDeck[cardIndex].id, list = currentUser.progress.starred;
+            currentUser.progress.starred = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+            persistCurrentUser(); renderCard();
+        }
+        function markCardKnown() {
+            if (!currentUser || !currentDeck.length) return;
+            const id = currentDeck[cardIndex].id;
+            if (!currentUser.progress.known.includes(id)) { currentUser.progress.known.push(id); currentUser.progress.xp += 10; }
+            currentUser.progress.review = currentUser.progress.review.filter(x => x !== id);
+            persistCurrentUser(); nextCard();
+        }
+        function markCardReview() {
+            if (!currentUser || !currentDeck.length) return;
+            const id = currentDeck[cardIndex].id;
+            if (!currentUser.progress.review.includes(id)) currentUser.progress.review.push(id);
+            persistCurrentUser(); nextCard();
+        }
+        function shuffleCardDeck() {
+            currentDeck.sort(() => Math.random() - 0.5); cardIndex = 0; isCardFlipped = false; renderCard();
+        }
+
+        function renderExerciseQuestion() {
+            const q = activeQuestions[currentQIndex];
+            const feedback = document.getElementById('ex-feedback');
+            if (feedback) { feedback.classList.add('hidden'); feedback.innerHTML = ''; }
+            const next = document.getElementById('btn-ex-next'); if (next) next.classList.add('hidden');
+            currentQuestionAnswered = false;
+            const prompt = document.getElementById('ex-prompt');
+            const progress = document.getElementById('ex-progress-text');
+            const hint = document.getElementById('ex-hint');
+            const options = document.getElementById('ex-mcq-options');
+            const write = document.getElementById('ex-write-box');
+            const tf = document.getElementById('ex-tf-box');
+            if (!q) {
+                if (prompt) prompt.textContent = activeQuestions.length ? 'Set tamamlandı! Tebrikler.' : 'Bu kategoride tekrar edilecek yanlış soru yok.';
+                if (progress) progress.textContent = `Skor: ${sessionScore}`;
+                if (hint) hint.textContent = ''; options?.classList.add('hidden'); write?.classList.add('hidden'); tf?.classList.add('hidden'); return;
+            }
+            const tag = document.getElementById('ex-topic-tag'); if (tag) tag.textContent = q.tag;
+            if (prompt) prompt.textContent = q.prompt;
+            if (hint) hint.textContent = q.hint || '';
+            if (progress) progress.textContent = `Soru ${currentQIndex + 1} / ${activeQuestions.length} • Skor: ${sessionScore}`;
+            options?.classList.toggle('hidden', q.type !== 'mcq'); write?.classList.toggle('hidden', q.type !== 'write'); tf?.classList.toggle('hidden', q.type !== 'tf');
+            if (options) options.innerHTML = (q.options || []).map(opt => `<button type="button" class="exercise-option rounded-xl border border-[#e5dec9] bg-[#fcfaf5] p-3 text-left text-sm font-semibold hover:bg-[#e8eff8]" onclick="evaluateExerciseAnswer(${JSON.stringify(opt).replace(/</g,'\\u003c')})">${escapeHtml(opt)}</button>`).join('');
+            const input = document.getElementById('ex-write-input'); if (input) input.value = '';
+        }
+
+        function evaluateExerciseAnswer(userAns) {
+            if (currentQuestionAnswered || !activeQuestions.length || currentQIndex >= activeQuestions.length) return;
+            currentQuestionAnswered = true;
+            const q = activeQuestions[currentQIndex];
+            const clean = String(userAns ?? '').trim().toLocaleLowerCase('de-DE');
+            const correct = String(q.answer).trim().toLocaleLowerCase('de-DE');
+            const isCorrect = clean === correct;
+            const feedback = document.getElementById('ex-feedback');
+            if (isCorrect) {
+                sessionScore += 1;
+                if (feedback) { feedback.className = 'mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed bg-[#edf6f0] border-[#b8dcc5] text-[#1f6e43]'; feedback.innerHTML = `<strong>✓ Doğru!</strong> ${escapeHtml(q.exp)}`; }
+                if (currentUser) currentUser.progress.missedQIds = currentUser.progress.missedQIds.filter(id => id !== q.id);
+            } else {
+                if (feedback) { feedback.className = 'mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed bg-[#fdf2f0] border-[#e5b5b0] text-[#b83227]'; feedback.innerHTML = `<strong>✕ Tam değil.</strong> Doğru yanıt: <strong>${escapeHtml(q.answer)}</strong>. ${escapeHtml(q.exp)}`; }
+                if (currentUser && !currentUser.progress.missedQIds.includes(q.id)) currentUser.progress.missedQIds.push(q.id);
+            }
+            feedback?.classList.remove('hidden');
+            document.getElementById('btn-ex-next')?.classList.remove('hidden');
+            if (currentUser) persistCurrentUser();
+            const progress = document.getElementById('ex-progress-text'); if (progress) progress.textContent = `Soru ${currentQIndex + 1} / ${activeQuestions.length} • Skor: ${sessionScore}`;
+        }
+
+        function startExerciseSet(topic, mode, onlyMissed = false) {
+            let pool = [...EXERCISE_BANK];
+            if (onlyMissed) pool = pool.filter(q => currentUser?.progress?.missedQIds?.includes(q.id));
+            else { if (topic && topic !== 'all') pool = pool.filter(q => q.topic === topic); if (mode && mode !== 'all') pool = pool.filter(q => q.type === mode); }
+            activeQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, 8);
+            currentQIndex = 0; sessionScore = 0; currentQuestionAnswered = false; renderExerciseQuestion();
+        }
+        function startSelectedExerciseSet(onlyMissed = false) {
+            startExerciseSet(document.getElementById('exercise-topic')?.value || 'all', document.getElementById('exercise-mode')?.value || 'all', onlyMissed);
+        }
+        function insertUmlautChar(ch) {
+            const input = document.getElementById('ex-write-input'); if (!input) return;
+            const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0,a) + ch + input.value.slice(b); input.focus(); input.setSelectionRange(a+ch.length,a+ch.length);
+        }
+        function checkWriteExercise() { evaluateExerciseAnswer(document.getElementById('ex-write-input')?.value || ''); }
+        function handleWriteExerciseKeydown(e) { if (e.key === 'Enter') { e.preventDefault(); checkWriteExercise(); } }
+        function advanceExerciseQuestion() { currentQIndex++; renderExerciseQuestion(); }
+        function askDeryaAboutCurrentExercise() {
+            const q = activeQuestions[currentQIndex];
+            openDeryaModal(q ? `"${q.prompt}" sorusunu ve "${q.tag}" kuralını açıklar mısın?` : 'Bu alıştırma konusunu anlatır mısın?');
+        }
+
+        function renderDictList() {
+            const grid = document.getElementById('dict-grid');
+            if (!grid) return;
+
+            const query = (document.getElementById('dict-search')?.value || '').trim().toLowerCase();
+            const cat = document.getElementById('dict-filter')?.value || 'all';
+
+            const filtered = VOCAB_DATA.filter(item => {
+                const matchesCat = cat === 'all' || item.cat === cat;
+                const matchesQuery = !query
+                    || item.word.toLowerCase().includes(query)
+                    || item.tr.toLowerCase().includes(query)
+                    || item.artikel.toLowerCase().includes(query)
+                    || (item.exDe && item.exDe.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full notebook-page-card rounded-xl p-6 text-center text-sm text-[#5c6475]">
+                        Aramanla eşleşen kelime bulunamadı.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const artColor = item.artikel === 'der'
+                    ? 'text-[#1e4d8c] bg-[#e8eff8]'
+                    : item.artikel === 'das'
+                        ? 'text-[#1f6e43] bg-[#edf6f0]'
+                        : 'text-[#b83227] bg-[#fdf2f0]';
+
+                return `
+                    <article class="notebook-page-card rounded-xl p-4 flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded text-xs font-mono-code font-bold ${artColor}">${escapeHtml(item.artikel)}</span>
+                                <span class="text-[11px] font-semibold text-[#5c6475]">${escapeHtml(item.cat.toUpperCase())}</span>
+                            </div>
+                            <h4 class="mt-2 font-serif-note text-lg font-bold text-[#1b2232]">${escapeHtml(item.word)}</h4>
+                            <p class="text-sm font-semibold text-[#1f6e43]">${escapeHtml(item.tr)}</p>
+                            ${item.plural && item.plural !== '—' ? `<p class="text-xs font-mono-code text-[#5c6475] mt-0.5">${escapeHtml(item.plural)}</p>` : ''}
+                        </div>
+                        ${item.exDe ? `
+                            <div class="pt-2 border-t border-[#e5dec9] text-xs text-[#5c6475]">
+                                <div class="font-serif-note italic text-[#1b2232]">„${escapeHtml(item.exDe)}“</div>
+                                <div class="mt-0.5">${escapeHtml(item.exTr || '')}</div>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 8. FRAU DERYA — TAMAMEN ÇEVRİMDIŞI YEREL YANIT MOTORU
+        // =====================================================================
+        const LEVELS_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+        const LEVEL_DESCRIPTIONS = {
+            A1: 'A1: Kısa, sade ve temel Türkçe-Almanca anlatım',
+            A2: 'A2: Günlük kalıplar, temel bağlaçlar ve net hal örnekleri',
+            B1: 'B1: Yan cümleler, edat/fiil yönetimi ve karşılaştırmalı açıklamalar',
+            B2: 'B2: Detaylı dilbilgisi analizi, pasif/kalıp yapıları ve nüanslar',
+            C1: 'C1: İleri sözdizimi, isimleştirme ve akademik/standart ifadeler',
+            C2: 'C2: Kapsamlı üslup, deyim/kalıp derinliği ve çok katmanlı analiz'
+        };
+
+        let activeStudyLevel = 'A1';
+        let sessionOffTopicCount = 0;
+
+        const FRAU_KIRSOY_FALLBACK_SVG = `
+            <svg viewBox="0 0 120 120" class="w-full h-full block" role="img" aria-label="Frau Derya">
+                <rect width="120" height="120" fill="#f7f2e7" />
+                <path d="M12 120 C14 92, 34 83, 60 83 C86 83, 106 92, 108 120 Z" fill="#828286" stroke="#3b3634" stroke-width="2.2" />
+                <path d="M43 74 L77 74 L80 94 C80 99, 40 99, 40 94 Z" fill="#919196" stroke="#3b3634" stroke-width="2.2" />
+                <path d="M49 58 L71 58 L73 78 C65 82, 55 82, 47 78 Z" fill="#eab697" stroke="#3b3634" stroke-width="2" />
+                <path d="M49 62 C55 69, 65 69, 71 62 L71 72 C65 76, 55 76, 49 72 Z" fill="#cf9677" opacity="0.65" />
+                <path d="M25 55 C20 30, 38 14, 60 14 C82 14, 100 30, 95 55 C98 65, 94 75, 85 79 C83 60, 77 42, 60 39 C43 36, 37 52, 35 79 C26 75, 22 65, 25 55 Z" fill="#6f3522" stroke="#3b3634" stroke-width="2.2" />
+                <path d="M36 42 C36 24, 48 18, 60 18 C72 18, 84 24, 84 42 C84 62, 74 76, 60 77 C46 76, 36 62, 36 42 Z" fill="#f6c4a6" stroke="#3b3634" stroke-width="2.2" />
+                <circle cx="34.5" cy="63.5" r="3.2" fill="#fcfbf8" stroke="#3b3634" stroke-width="1.3" />
+                <circle cx="85.5" cy="63.5" r="3.2" fill="#fcfbf8" stroke="#3b3634" stroke-width="1.3" />
+                <path d="M42 38 C46 35, 52 35, 56 37" fill="none" stroke="#3b3634" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M64 37 C68 35, 74 35, 78 38" fill="none" stroke="#3b3634" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="49" cy="43.5" rx="4.2" ry="2.6" fill="#fff" stroke="#3b3634" stroke-width="1.5" />
+                <circle cx="49.5" cy="43.5" r="2" fill="#3b3634" />
+                <ellipse cx="71" cy="43.5" rx="4.2" ry="2.6" fill="#fff" stroke="#3b3634" stroke-width="1.5" />
+                <circle cx="70.5" cy="43.5" r="2" fill="#3b3634" />
+                <rect x="42" y="39.5" width="14" height="8" rx="2" fill="none" stroke="#c8a352" stroke-width="1.4" />
+                <rect x="64" y="39.5" width="14" height="8" rx="2" fill="none" stroke="#c8a352" stroke-width="1.4" />
+                <line x1="56" y1="42" x2="64" y2="42" stroke="#c8a352" stroke-width="1.6" />
+                <path d="M60 43 L58.5 53.5 L62 55" fill="none" stroke="#8b5741" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M52 62.5 C57 60.5, 63 60.5, 68 62.5 C65 67.5, 55 67.5, 52 62.5 Z" fill="#ca6b63" stroke="#3b3634" stroke-width="1.6" />
+                <path d="M36 44 C32 29, 43 16, 60 17 C77 18, 88 29, 84 44 C80 33, 71 27, 60 28 C49 27, 40 33, 36 44 Z" fill="#7d3d27" stroke="#3b3634" stroke-width="2" />
+            </svg>
+        `;
+
+        function renderFrauDeryaAvatars() {
+            const containers = [
+                document.getElementById('derya-bubble-avatar'),
+                document.getElementById('derya-header-avatar'),
+                document.getElementById('welcome-teacher-avatar')
+            ];
+            containers.forEach(box => {
+                if (!box) return;
+                box.style.cursor = 'pointer';
+                box.replaceChildren();
+                const avatar = document.createElement('div');
+                avatar.className = 'w-full h-full';
+                avatar.innerHTML = FRAU_KIRSOY_FALLBACK_SVG;
+                box.appendChild(avatar);
+            });
+        }
+
+        function setStudyLevel(level) {
+            if (!LEVELS_ORDER.includes(level)) return;
+            activeStudyLevel = level;
+
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                const isActive = btn.dataset.setLevel === level;
+                btn.className = isActive
+                    ? 'level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#1e4d8c] text-white'
+                    : 'level-btn px-2.5 py-1 rounded-lg font-mono-code font-bold cursor-pointer transition bg-[#fcfaf5] text-[#1b2232] border border-[#e5dec9]';
+            });
+
+            const modalBadge = document.getElementById('modal-level-badge');
+            if (modalBadge) modalBadge.textContent = `Düzey: ${level}`;
+
+            const bubbleBadge = document.getElementById('bubble-level-badge');
+            if (bubbleBadge) bubbleBadge.textContent = level;
+
+            const headerPill = document.getElementById('header-level-pill');
+            if (headerPill) headerPill.textContent = `Frau Derya • ${level}`;
+
+            const descEl = document.getElementById('level-desc-text');
+            if (descEl) descEl.textContent = LEVEL_DESCRIPTIONS[level] || '';
+        }
+
+        function parseLevelCommand(text) {
+            const q = String(text || '').toLowerCase();
+            const explicitMatch = q.match(/\b(a1|a2|b1|b2|c1|c2)\b/i);
+            const wantsLevelChange =
+                q.includes('seviye') ||
+                q.includes('düzey') ||
+                q.includes('çık') ||
+                q.includes('artır') ||
+                q.includes('yükselt') ||
+                q.includes('düşür') ||
+                q.includes('indir') ||
+                q.includes('dön');
+
+            if (explicitMatch && (wantsLevelChange || q.trim().length <= 8)) {
+                const target = explicitMatch[1].toUpperCase();
+                if (LEVELS_ORDER.includes(target)) {
+                    return { action: 'set', level: target };
+                }
+            }
+
+            if (wantsLevelChange && (q.includes('artır') || q.includes('yükselt') || q.includes('çık') || q.includes('büyüt'))) {
+                const idx = LEVELS_ORDER.indexOf(activeStudyLevel);
+                const nextLevel = LEVELS_ORDER[Math.min(LEVELS_ORDER.length - 1, idx + 1)];
+                return { action: 'step', level: nextLevel };
+            }
+
+            if (wantsLevelChange && (q.includes('düşür') || q.includes('indir') || q.includes('başlangıç'))) {
+                const idx = LEVELS_ORDER.indexOf(activeStudyLevel);
+                const prevLevel = LEVELS_ORDER[Math.max(0, idx - 1)];
+                return { action: 'step', level: prevLevel };
+            }
+
+            return null;
+        }
+
+        function isGermanStudyQuestion(text) {
+            const q = String(text || '').toLocaleLowerCase('tr-TR').trim();
+            if (!q) return false;
+            const clearOffTopic = /\b(futbol|basketbol|galatasaray|psg|hava durumu|yemek tarifi|minecraft|oyun öner|film öner|telefon fiyat|borsa|kripto)\b/i;
+            if (clearOffTopic.test(q) && !/almanca|deutsch|çevir|kelime|gramer|dil bilgisi/.test(q)) return false;
+            return true;
+        }
+
+        function handleOffTopicTurn(query, level) {
+            sessionOffTopicCount += 1;
+
+            if (sessionOffTopicCount >= 3) {
+                sessionOffTopicCount = 0;
+                return `**Frau Kırsoy:** Bu sohbette üçüncü kez ders dışına çıktık; defterimizi açıp Almancaya dönelim. Şimdi senden bir Almanca kelime, cümle ya da gramer sorusu bekliyorum. (**${level}** seviyesi)`;
+            }
+
+            return `**Nazik Not (${sessionOffTopicCount}/3 — ${level}):** Ben **Frau Derya**, ders odaklı **çevrimdışı yapay zekâ çalışma asistanınım**. Bu soru doğrudan Almanca dersiyle ilgili görünmüyor.
+
+Şu an **${level}** düzeyindeyiz. Almanca bir kelime, cümle, çeviri veya dil bilgisi kuralı sorabilirsin.`;
+        }
+
+        function getDeryaGreetingReply(query) {
+            const q = String(query || '').toLocaleLowerCase('tr-TR');
+            if (/nasıl\s*(gidiyor|sın)|nasilsin|naber|ne haber|wie geht/.test(q))
+                return `Ben bir yapay zekâyım; duygularım veya günlük ruh hâlim yok ama ders anlatmaya hazırım. Bugün hangi Almanca konusunu çalışıyoruz?`;
+            if (/merhaba|selam|hallo|günaydın|iyi günler|iyi akşamlar/.test(q))
+                return `Hallo! Merhaba! Defterler hazır mı? Bugün hangi Almanca konuyu, kelimeyi veya kuralı çalışalım?`;
+            if (/kimsin|sen kimsin/.test(q))
+                return `Ben Frau Derya (Frau Kırsoy), Almanca çalışma defterinin tamamen çevrimdışı çalışan yapay zekâ çalışma asistanıyım. Kelime, çeviri, fiil çekimi ve gramer sorularını yanıtlayabilirim.`;
+            return null;
+        }
+
+        const DERYA_WORDS = {
+            hallo:['merhaba','ünlem'], guten:['iyi','sıfat'], morgen:['sabah','isim: der Morgen'], tag:['gün','isim: der Tag'],
+            abend:['akşam','isim: der Abend'], nacht:['gece','isim: die Nacht'], danke:['teşekkürler','ifade'], bitte:['lütfen; buyur','ifade'],
+            haus:['ev','isim: das Haus'], schule:['okul','isim: die Schule'], buch:['kitap','isim: das Buch'], tisch:['masa','isim: der Tisch'],
+            stuhl:['sandalye','isim: der Stuhl'], apfel:['elma','isim: der Apfel'], wasser:['su','isim: das Wasser'], mutter:['anne','isim: die Mutter'],
+            vater:['baba','isim: der Vater'], bruder:['erkek kardeş','isim: der Bruder'], schwester:['kız kardeş','isim: die Schwester'],
+            freund:['erkek arkadaş / dost','isim: der Freund'], freundin:['kız arkadaş / kadın dost','isim: die Freundin'], lehrer:['erkek öğretmen','isim: der Lehrer'],
+            lehrerin:['kadın öğretmen','isim: die Lehrerin'], schüler:['erkek öğrenci','isim: der Schüler'], schülerin:['kız öğrenci','isim: die Schülerin'],
+            kind:['çocuk','isim: das Kind'], mann:['adam','isim: der Mann'], frau:['kadın','isim: die Frau'], hund:['köpek','isim: der Hund'],
+            katze:['kedi','isim: die Katze'], essen:['yemek yemek','fiil'], trinken:['içmek','fiil'], lernen:['öğrenmek / ders çalışmak','fiil'],
+            sprechen:['konuşmak','fiil'], lesen:['okumak','fiil'], schreiben:['yazmak','fiil'], hören:['duymak / dinlemek','fiil'],
+            sehen:['görmek','fiil'], gehen:['gitmek','fiil'], kommen:['gelmek','fiil'], machen:['yapmak','fiil'], spielen:['oynamak','fiil'],
+            arbeiten:['çalışmak','fiil'], wohnen:['ikamet etmek','fiil'], leben:['yaşamak','fiil'], kaufen:['satın almak','fiil'], brauchen:['ihtiyaç duymak','fiil'],
+            schön:['güzel','sıfat'], gut:['iyi','sıfat'], schlecht:['kötü','sıfat'], klein:['küçük','sıfat'], groß:['büyük','sıfat'], schnell:['hızlı','sıfat'],
+            langsam:['yavaş','sıfat'], heute:['bugün','zarf'], morgen2:['yarın','zarf'], jetzt:['şimdi','zarf'], immer:['her zaman','zarf'],
+            nie:['asla','zarf'], oft:['sık sık','zarf'], manchmal:['bazen','zarf'], hier:['burada','zarf'], dort:['orada','zarf'],
+            ich:['ben','zamir'], du:['sen','zamir'], er:['o (erkek)','zamir'], sie:['o (kadın) / onlar','zamir'], wir:['biz','zamir'], ihr:['siz (samimi çoğul)','zamir'],
+            mein:['benim','iyelik'], dein:['senin','iyelik'], sein:['onun (erkek) / olmak fiili','iyelik/fiil'], haben:['sahip olmak','fiil'],
+            seinverb:['olmak','fiil'], mit:['ile','Dativ edatı'], für:['için','Akkusativ edatı'], ohne:['-sız/-siz','Akkusativ edatı'],
+            durch:['içinden / aracılığıyla','Akkusativ edatı'], gegen:['-e karşı','Akkusativ edatı'], nach:['-e/-a; sonra','çoğunlukla Dativ'],
+            von:['-den/-dan','Dativ edatı'], aus:['-den/-dan; içinden','Dativ edatı'], bei:['-de/-da; yanında','Dativ edatı'], zu:['-e/-a','Dativ edatı']
+        };
+
+        const DERYA_VERBS = {
+            lernen:{ich:'lerne',du:'lernst',er:'lernt',wir:'lernen',ihr:'lernt',sie:'lernen',part:'gelernt',aux:'haben',tr:'öğrenmek'},
+            machen:{ich:'mache',du:'machst',er:'macht',wir:'machen',ihr:'macht',sie:'machen',part:'gemacht',aux:'haben',tr:'yapmak'},
+            wohnen:{ich:'wohne',du:'wohnst',er:'wohnt',wir:'wohnen',ihr:'wohnt',sie:'wohnen',part:'gewohnt',aux:'haben',tr:'oturmak'},
+            spielen:{ich:'spiele',du:'spielst',er:'spielt',wir:'spielen',ihr:'spielt',sie:'spielen',part:'gespielt',aux:'haben',tr:'oynamak'},
+            kaufen:{ich:'kaufe',du:'kaufst',er:'kauft',wir:'kaufen',ihr:'kauft',sie:'kaufen',part:'gekauft',aux:'haben',tr:'satın almak'},
+            kommen:{ich:'komme',du:'kommst',er:'kommt',wir:'kommen',ihr:'kommt',sie:'kommen',part:'gekommen',aux:'sein',tr:'gelmek'},
+            gehen:{ich:'gehe',du:'gehst',er:'geht',wir:'gehen',ihr:'geht',sie:'gehen',part:'gegangen',aux:'sein',tr:'gitmek'},
+            sprechen:{ich:'spreche',du:'sprichst',er:'spricht',wir:'sprechen',ihr:'sprecht',sie:'sprechen',part:'gesprochen',aux:'haben',tr:'konuşmak'},
+            lesen:{ich:'lese',du:'liest',er:'liest',wir:'lesen',ihr:'lest',sie:'lesen',part:'gelesen',aux:'haben',tr:'okumak'},
+            sehen:{ich:'sehe',du:'siehst',er:'sieht',wir:'sehen',ihr:'seht',sie:'sehen',part:'gesehen',aux:'haben',tr:'görmek'},
+            essen:{ich:'esse',du:'isst',er:'isst',wir:'essen',ihr:'esst',sie:'essen',part:'gegessen',aux:'haben',tr:'yemek'},
+            trinken:{ich:'trinke',du:'trinkst',er:'trinkt',wir:'trinken',ihr:'trinkt',sie:'trinken',part:'getrunken',aux:'haben',tr:'içmek'},
+            arbeiten:{ich:'arbeite',du:'arbeitest',er:'arbeitet',wir:'arbeiten',ihr:'arbeitet',sie:'arbeiten',part:'gearbeitet',aux:'haben',tr:'çalışmak'}
+        };
+
+        function deryaLevelStyle(level) {
+            return level === 'A1' ? 'Çok kısa cümleler ve temel kelimelerle' :
+                level === 'A2' ? 'Günlük örnekler ve basit açıklamalarla' :
+                level === 'B1' ? 'Kural, istisna ve bağlamı birlikte ele alarak' :
+                level === 'B2' ? 'Daha ayrıntılı dil bilgisi ve nüanslarla' :
+                level === 'C1' ? 'İleri kullanım, sözdizimi ve anlam ayrımlarıyla' :
+                'İleri düzey dilbilimsel ayrımlar ve doğal kullanım örnekleriyle';
+        }
+
+        function deryaTranslateKnown(q) {
+            const clean = q.toLocaleLowerCase('tr-TR').replace(/[?!.,;:]/g,' ').replace(/\s+/g,' ').trim();
+            const phrases = [
+                [/^wie geht es dir$/, 'Nasılsın? (Samimi hitap) — “Wie” nasıl, “geht” gidiyor, “es” o, “dir” sana. “dir” Dativ zamiridir.'],
+                [/^ich heiße (.+)$/, 'Benim adım $1. “heißen” adı olmak / adlandırılmak anlamına gelir.'],
+                [/^ich komme aus (.+)$/, '$1 ülkesinden/şehrinden geliyorum. “aus” Dativ alan bir edattır.'],
+                [/^ich wohne in (.+)$/, '$1’de yaşıyorum/oturuyorum. Yer bildiren “in” burada Dativ kullanır.'],
+                [/^ich lerne deutsch$/, 'Almanca öğreniyorum. “ich” özne, “lerne” çekimli fiildir; çekimli fiil ana cümlede ikinci sıradadır.'],
+                [/^ich liebe dich$/, 'Seni seviyorum. “lieben” fiili Akkusativ nesne alır; “du” → “dich” olur.'],
+                [/^ich habe einen hund$/, 'Bir köpeğim var. “haben” Akkusativ alır; “der Hund” → “einen Hund” olur.'],
+                [/^ich helfe meinem bruder$/, 'Erkek kardeşime yardım ediyorum. “helfen” Dativ fiilidir; “mein Bruder” → “meinem Bruder” olur.'],
+                [/^ich sehe den mann$/, 'Adamı görüyorum. “sehen” Akkusativ alır; “der Mann” → “den Mann” olur.'],
+                [/^das ist mein buch$/, 'Bu benim kitabım. “das” burada işaret zamiri, “mein Buch” iyelik yapısıdır.'],
+                [/^guten morgen$/, 'Günaydın.'], [/^guten tag$/, 'İyi günler.'], [/^guten abend$/, 'İyi akşamlar.'],
+                [/^auf wiedersehen$/, 'Hoşça kalın / görüşmek üzere.'], [/^bis bald$/, 'Yakında görüşürüz.'],
+                [/^ich bin müde$/, 'Yorgunum. “sein” fiilinin ich çekimi “bin” şeklindedir.'],
+                [/^ich habe hunger$/, 'Açım. Almancada kelime kelime “Açlığım var” yapısı kullanılır.']
+            ];
+            for (const [re, answer] of phrases) if (re.test(clean)) return answer;
+            return null;
+        }
+
+        function deryaConjugate(q) {
+            const m = q.match(/(?:çekimle|çekimini|çekimi|konjugiere|konjugation).*?\b([a-zäöüß]+)\b/i) || q.match(/\b(lernen|machen|wohnen|spielen|kaufen|kommen|gehen|sprechen|lesen|sehen|essen|trinken|arbeiten)\b.*(?:çek|conjug)/i);
+            const candidate = m ? m[1].toLowerCase() : Object.keys(DERYA_VERBS).find(v => new RegExp('\\b'+v+'\\b','i').test(q) && /çekim|konjug/i.test(q));
+            if (!candidate || !DERYA_VERBS[candidate]) return null;
+            const v = DERYA_VERBS[candidate];
+            return `**${candidate} (${v.tr}) — Präsens çekimi**\n\n| Kişi | Çekim |\n|---|---|\n| ich | **${v.ich}** |\n| du | **${v.du}** |\n| er / sie / es | **${v.er}** |\n| wir | **${v.wir}** |\n| ihr | **${v.ihr}** |\n| sie / Sie | **${v.sie}** |\n\n**Perfekt:** ${v.aux} + **${v.part}**. Örnek: *Ich habe ${v.part}.*${v.aux === 'sein' ? ` (Bu fiilde yardımcı fiil olarak **sein** kullanılır: *Ich bin ${v.part}.*)` : ''}\n\nKural: Düzenli fiillerde genellikle fiil kökü + kişi eki kullanılır; bazı fiillerde kök ünlüsü değişebilir.`;
+        }
+
+        function getOfflineDeryaReply(query, level) {
+            const q = String(query || '').trim();
+            const low = q.toLocaleLowerCase('tr-TR');
+            const prefix = `**Frau Derya • ${level}**\n\n`;
+            const style = deryaLevelStyle(level);
+            const knownTranslation = deryaTranslateKnown(q);
+            if (knownTranslation) return prefix + knownTranslation;
+
+            const conjugation = deryaConjugate(q);
+            if (conjugation) return prefix + conjugation;
+
+            if (/akkusativ|akkusatif|wen\b|was\b.*hâl/.test(low)) return prefix +
+                `**Akkusativ (belirtme hâli)**\n${style} anlatalım. Akkusativ, doğrudan nesneyi gösterir. “Wen?” (Kimi?) veya “Was?” (Neyi?) sorularına cevap verir.\n\n| Artikel | Akkusativ |\n|---|---|\n| der | **den** |\n| die | die |\n| das | das |\n| die (çoğul) | die |\n| ein (eril) | **einen** |\n\nÖrnek: **Ich sehe den Hund.** = Köpeği görüyorum. “Wen sehe ich?” → den Hund. “sehen”, Akkusativ alan fiillerdendir.`;
+            if (/dativ|datif|wem\b/.test(low)) return prefix +
+                `**Dativ (yönelme hâli)**\nDativ çoğunlukla “Wem?” (Kime?) sorusuna cevap verir.\n\n| Artikel | Dativ |\n|---|---|\n| der | **dem** |\n| das | **dem** |\n| die | **der** |\n| die (çoğul) | **den** (+ isim çoğu kez -n) |\n\nÖrnek: **Ich helfe dem Mann.** = Adama yardım ediyorum. “helfen” Dativ ister. *Ich danke meiner Mutter.* = Anneme teşekkür ediyorum.`;
+            if (/nominativ|yalın hâl|yalın hal/.test(low)) return prefix +
+                `**Nominativ (yalın hâl)** cümlenin öznesidir; “Wer?” (Kim?) veya “Was?” (Ne?) sorusuna cevap verir.\n\nÖrnek: **Der Schüler lernt Deutsch.** = Öğrenci Almanca öğreniyor. “Wer lernt?” → **der Schüler**.\n\nArtikel özeti: der → der, die → die, das → das, çoğul → die.`;
+            if (/genitiv|iyelik hâli|iyelik hali/.test(low)) return prefix +
+                `**Genitiv (aitlik hâli)** sahiplik/aitlik bildirir ve “Wessen?” (Kimin?) sorusuna cevap verir.\n\n• der → **des** (+ eril isim genellikle -s/-es)\n• das → **des** (+ -s/-es)\n• die → **der**\n• die (çoğul) → **der**\n\nÖrnek: **Das Auto des Mannes** = Adamın arabası. **Die Tasche der Frau** = Kadının çantası.`;
+            if (/artikel|artikeller|der.?die.?das|isimlerin cinsiyet/.test(low)) return prefix +
+                `Almancada isimleri artikelleriyle birlikte öğrenmelisin:\n\n• **der** — eril (maskulin): der Tisch (masa), der Hund (köpek)\n• **die** — dişil (feminin): die Schule (okul), die Lampe (lamba)\n• **das** — nötr (neutral): das Buch (kitap), das Haus (ev)\n• **die** — çoğul: die Bücher (kitaplar)\n\nArtikel her zaman Türkçedeki cinsiyetle aynı değildir. En iyi yöntem kelimeyi artikeli ve çoğuluyla ezberlemektir.`;
+            if (/präposition|preposition|edat|für|mit|durch|ohne|gegen|nach|von|aus|seit|bei|zu/.test(low)) return prefix +
+                `**Edatlar ve hâller**\n\n**Akkusativ:** durch, für, gegen, ohne, um.\nÖrnek: *Das Geschenk ist für meinen Vater.* = Hediye babam için.\n\n**Dativ:** aus, bei, mit, nach, seit, von, zu, gegenüber.\nÖrnek: *Ich fahre mit dem Bus.* = Otobüsle gidiyorum.\n\n**İki hâlli edatlar:** an, auf, hinter, in, neben, über, unter, vor, zwischen. Hareket/hedef (Wohin?) → Akkusativ; konum (Wo?) → Dativ.\nÖrnek: *Ich gehe in die Schule.* / *Ich bin in der Schule.*`;
+            if (/n.?deklination|deklination/.test(low)) return prefix +
+                `**N-Deklination**: Bazı eril isimler Nominativ tekil dışında genellikle **-(e)n** alır.\n\n• der Junge → den Jungen\n• der Student → dem Studenten\n• der Mensch → des Menschen\n• der Nachbar → den Nachbarn\n\nÖrnek: *Ich sehe den Studenten.* = Öğrenciyi görüyorum. İsim eril ve N-Deklination grubundaysa hâl ekiyle birlikte -n/-en alır.`;
+            if (/pronomen|zamir|şahıs zamir|personalpronomen/.test(low)) return prefix +
+                `**Şahıs zamirleri**\n\n| Türkçe | Nominativ | Akkusativ | Dativ |\n|---|---|---|---|\n| ben | ich | mich | mir |\n| sen | du | dich | dir |\n| o (er) | er | ihn | ihm |\n| o (sie) | sie | sie | ihr |\n| biz | wir | uns | uns |\n| siz (ihr) | ihr | euch | euch |\n| onlar | sie | sie | ihnen |\n\nÖrnek: *Ich sehe dich.* (Seni görüyorum.) / *Ich helfe dir.* (Sana yardım ediyorum.)`;
+            if (/perfekt|partizip|geçmiş zaman/.test(low)) return prefix +
+                `**Perfekt (konuşma dilinde geçmiş zaman)** = haben/sein + Partizip II.\n\n• *Ich habe Deutsch gelernt.* = Almanca öğrendim.\n• *Sie hat ein Buch gekauft.* = Bir kitap satın aldı.\n• *Wir sind nach Berlin gefahren.* = Berlin'e gittik.\n\nÇoğu fiil **haben** ile kurulur. Yer değiştirme veya durum değişikliği bildiren birçok fiil **sein** alır. Düzenli fiillerde çoğunlukla ge- + kök + -t; düzensizlerde Partizip II biçimi ezberlenir.`;
+            if (/präteritum|praeteritum/.test(low)) return prefix +
+                `**Präteritum** özellikle yazılı anlatımda ve hikâyelerde kullanılan geçmiş zamandır.\n\n• *ich machte* = yaptım\n• *ich lernte* = öğrendim\n• *ich war* = idim\n• *ich hatte* = sahiptim / vardı\n\nKonuşmada sein, haben ve modal fiillerin Präteritum biçimleri de çok yaygındır: *Ich war müde.* = Yorgundum.`;
+            if (/modalverb|modalverben|modal fiil|können|müssen|wollen|dürfen|sollen|möchten/.test(low)) return prefix +
+                `**Modal fiiller** başka bir fiilin anlamını değiştirir. Çekimli modal fiil ikinci sırada, asıl fiilin mastarı cümlenin sonunda bulunur.\n\n• können = yapabilmek: *Ich kann schwimmen.*\n• müssen = zorunda olmak: *Du musst lernen.*\n• wollen = istemek: *Wir wollen spielen.*\n• dürfen = izinli olmak: *Darf ich gehen?*\n• sollen = -meli/-malı: *Du sollst mehr üben.*\n• mögen / möchten = sevmek / istemek: *Ich möchte Wasser trinken.*`;
+            if (/cümle sırası|kelime sırası|satzbau|fiil.*ikinci|verb.*zweite/.test(low)) return prefix +
+                `**Almanca ana cümlede fiil ikinci konumdadır (V2).**\n\n• *Ich lerne heute Deutsch.*\n• *Heute lerne ich Deutsch.*\n• *Am Wochenende spiele ich Fußball.*\n\nZaman ifadesini başa alsan bile çekimli fiil ikinci konumda kalır. Soru cümlesinde evet/hayır sorusu fiille başlayabilir: *Lernst du Deutsch?*`;
+            if (/nicht|kein|olumsuz|negation|verneinung/.test(low)) return prefix +
+                `**nicht ve kein farkı**\n\n• **kein** isimleri olumsuz yapar: *Ich habe keinen Hund.* = Köpeğim yok.\n• **nicht** fiili, sıfatı veya belirli ifadeyi olumsuz yapar: *Ich komme heute nicht.* = Bugün gelmiyorum.\n• *Das ist nicht teuer.* = Bu pahalı değil.\n\nİpucu: Belirsiz artikel alabilecek bir ismi olumsuz yaparken çoğunlukla kein kullanılır.`;
+            if (/çoğul|plural|mehrzahl/.test(low)) return prefix +
+                `Almancada çoğul tek bir kuralla yapılmaz. Sık görülen biçimler **-e, -er, -(e)n, -s** veya değişiklik olmamasıdır; bazen kök ünlüsü Umlaut alır.\n\n• das Buch → die Bücher\n• die Frau → die Frauen\n• der Tisch → die Tische\n• das Auto → die Autos\n\nYeni kelime öğrenirken çoğulunu da ezberle.`;
+            if (/sıfat|adjektiv|komparativ|superlativ|karşılaştır/.test(low)) return prefix +
+                `**Sıfatlarda karşılaştırma**\n\n• Positiv: schnell (hızlı)\n• Komparativ: schneller (daha hızlı)\n• Superlativ: am schnellsten (en hızlı)\n\nÖrnek: *Mein Bruder ist älter als ich.* = Erkek kardeşim benden daha büyük. Karşılaştırmada çoğunlukla **-er**, üstünlükte **am ... -sten** kullanılır. Bazı sıfatlar düzensizdir: gut – besser – am besten.`;
+            if (/fiil çek|çekim|konjug/.test(low)) return prefix + `Hangi fiili çekmemi istersin? Şunlardan birini yazabilirsin: **lernen, machen, gehen, kommen, sprechen, lesen, sehen, essen, trinken, wohnen, spielen, kaufen, arbeiten**. Örnek: “gehen fiilini Präsens çek”.`;
+            if (/yan cümle|nebensatz|weil|dass|obwohl|wenn|bağlaç/.test(low)) return prefix +
+                `**Yan cümleler (Nebensatz)**\n\n*weil, dass, obwohl, wenn* gibi bağlaçlardan sonra çekimli fiil yan cümlenin SONUNA gider.\n\n• *Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.* = Almanca öğreniyorum çünkü Almanya'da çalışmak istiyorum.\n• *Ich weiß, dass du müde bist.* = Yorgun olduğunu biliyorum.\n• *Wenn ich Zeit habe, lerne ich.* = Zamanım olduğunda ders çalışırım.\n\nAna cümlede fiil genellikle ikinci konumdadır; yan cümlede sona gider.`;
+            if (/sıfat çekimi|sıfatların çekimi|adjektivdeklination|sıfat tamlaması/.test(low)) return prefix +
+                `**Sıfat çekimi (Adjektivdeklination)**\n\nSıfat isimden önceyse artikel ve hâle göre ek alır.\n\n**Belirli artikel:** der gute Mann, die gute Frau, das gute Kind; Akkusativ: den guten Mann.\n\n**Belirsiz artikel:** ein guter Mann, eine gute Frau, ein gutes Kind.\n\n**Artikelsiz:** guter Kaffee, frisches Wasser.\n\nÖnce ismin cinsiyetini ve hâlini bul; sonra artikelin hangi bilgiyi zaten gösterdiğine bak.`;
+            if (/passiv|edilgen/.test(low)) return prefix +
+                `**Passiv (edilgen çatı)**\n\nPräsens Passiv = **werden (çekimli) + Partizip II**.\n\n• Aktiv: *Der Lehrer erklärt die Regel.* = Öğretmen kuralı açıklıyor.\n• Passiv: *Die Regel wird erklärt.* = Kural açıklanıyor.\n• Präteritum: *Die Regel wurde erklärt.* = Kural açıklandı.\n\nAktiv cümledeki Akkusativ nesne çoğunlukla Passiv cümlesinin öznesi olur.`;
+            if (/konjunktiv|würde|wäre|hätte|varsayım|kibar rica/.test(low)) return prefix +
+                `**Konjunktiv II** dilek, varsayım ve kibar rica anlatır.\n\n• *Ich wäre gern in Berlin.* = Keşke Berlin'de olsam.\n• *Wenn ich Zeit hätte, würde ich mehr lernen.* = Zamanım olsaydı daha çok çalışırdım.\n• *Könnten Sie mir helfen?* = Bana yardım edebilir misiniz?\n\nSık biçimler: **wäre** (sein), **hätte** (haben), **würde + mastar**; ayrıca könnte, müsste, dürfte.`;
+            if (/trennbar|ayrılabilen fiil|ayrılabilen ön ek/.test(low)) return prefix +
+                `**Ayrılabilen fiiller (trennbare Verben)**\n\nAna cümlede çekimli fiil ikinci sırada, ayrılan ön ek cümlenin sonunda bulunur.\n\n• *Ich stehe um 7 Uhr auf.* = Saat 7'de kalkıyorum. (aufstehen)\n• *Er kauft heute ein.* = Bugün alışveriş yapıyor. (einkaufen)\n• *Wir rufen dich an.* = Seni arıyoruz. (anrufen)\n\nMastarda birlikte yazılır: *aufstehen*. Modal fiille: *Ich muss früh aufstehen.*`;
+            if (/reflexiv|dönüşlü fiil|sich /.test(low)) return prefix +
+                `**Dönüşlü fiiller (Reflexive Verben)**\n\nÖzne yaptığı eylemden yine etkileniyorsa dönüşlü zamir kullanılır: ich → mich/mir, du → dich/dir, er/sie/es → sich, wir → uns, ihr → euch, sie/Sie → sich.\n\n• *Ich wasche mich.* = Yıkanıyorum.\n• *Ich putze mir die Zähne.* = Dişlerimi fırçalıyorum.\n• *Ich interessiere mich für Musik.* = Müzikle ilgileniyorum.`;
+            if (/imperativ|emir kipi|emir cümle/.test(low)) return prefix +
+                `**Imperativ (emir kipi)**\n\n• **du:** Komm! / Lern(e)!\n• **ihr:** Kommt! / Lernt!\n• **Sie:** Kommen Sie! / Lernen Sie!\n\nKibar/resmî emirlerde fiil + Sie kullanılır: *Warten Sie bitte!* = Lütfen bekleyiniz.`;
+            if (/futur|gelecek zaman/.test(low)) return prefix +
+                `**Futur I (gelecek zaman)** = werden çekimi + fiilin mastarı.\n\n• *Ich werde morgen lernen.* = Yarın çalışacağım.\n• *Du wirst Deutsch sprechen.* = Almanca konuşacaksın.\n• *Wir werden nach Berlin fahren.* = Berlin'e gideceğiz.\n\nGünlük konuşmada gelecek anlamı Präsens ile de verilebilir: *Morgen fahre ich nach Ankara.*`;
+            if (/weil.*denn|denn.*weil|denn ve weil|weil ve denn/.test(low)) return prefix +
+                `**weil ve denn farkı**\n\nİkisi de “çünkü” demektir. **weil** yan cümle kurar ve fiil sona gider: *..., weil ich krank bin.* **denn** ana cümleleri bağlar ve fiil ikinci konumda kalır: *..., denn ich bin krank.*`;
+            if (/sein.*haben|haben.*sein|sein ve haben|haben ve sein/.test(low)) return prefix +
+                `**sein ve haben farkı**\n\n• **sein** = olmak: *Ich bin müde.* (Yorgunum.)\n• **haben** = sahip olmak: *Ich habe ein Buch.* (Bir kitabım var.)\n\nÇekimleri: sein → ich bin, du bist, er ist, wir sind, ihr seid, sie sind. haben → ich habe, du hast, er hat, wir haben, ihr habt, sie haben. Perfekt'te çoğu fiil haben; birçok hareket fiili sein alır.`;
+            if (/wohin|wo.*nerede|nerede.*nereye/.test(low)) return prefix +
+                `**Wo? ve Wohin? farkı**\n\n• **Wo? (Nerede?)** konum: iki hâlli edatlarla Dativ. *Ich bin in der Schule.*\n• **Wohin? (Nereye?)** yön/hedef: iki hâlli edatlarla Akkusativ. *Ich gehe in die Schule.*\n\nAynı edat: *in der Stadt* (şehirde) / *in die Stadt* (şehre).`;
+            if (/nicht.*kein|kein.*nicht|nicht ve kein|kein ve nicht|olumsuzluk/.test(low)) return prefix +
+                `**nicht ve kein farkı (olumsuzluk)**\n\n• **kein** isimleri olumsuz yapar: *Ich habe kein Auto.* = Arabam yok.\n• **nicht** fiili, sıfatı, zarfı veya belirli ifadeyi olumsuz yapar: *Ich komme heute nicht.* = Bugün gelmiyorum. / *Das ist nicht teuer.* = Bu pahalı değil.\n\nİpucu: Olumsuzlanan belirsiz bir isimse çoğunlukla **kein**; cümlenin başka bir bölümü olumsuzlanıyorsa **nicht** kullanılır.`;
+            if (/komparativ|superlativ|karşılaştırma|karşılaştırmalı sıfat/.test(low)) return prefix +
+                `**Komparativ ve Superlativ**\n\n• *schnell* = hızlı\n• *schneller* = daha hızlı\n• *am schnellsten* = en hızlı\n\nÖrnek: *Ali ist größer als Can.* = Ali, Can'dan daha uzun. *Mia ist so groß wie Ada.* = Mia, Ada kadar uzun. Bazı sıfatlarda ünlü değişir: *alt – älter – am ältesten*.`;
+            if (/relativsatz|ilgi cümle|relative clause|relativpronomen|ilgi zamir/.test(low)) return prefix +
+                `**Relativsatz (ilgi cümlesi)** bir ismi açıklar. Zamirin cinsiyet ve tekil/çoğul bilgisi açıkladığı isimden; hâli ise yan cümledeki görevinden gelir. Çekimli fiil sona gider.\n\n• *Das ist der Mann, der hier wohnt.* = Bu, burada yaşayan adam. (Nominativ)\n• *Das ist der Mann, den ich kenne.* = Bu, tanıdığım adam. (Akkusativ)\n• *Die Frau, mit der ich spreche, ist nett.* = Konuştuğum kadın nazik. (mit + Dativ).`;
+            if (/indirekte frage|dolaylı soru|indirect question/.test(low)) return prefix +
+                `**Indirekte Fragen (dolaylı sorular)**: Soru başka bir cümlenin içine girer ve çekimli fiil sona gider.\n\n• Doğrudan: *Wo ist der Bahnhof?* = İstasyon nerede?\n• Dolaylı: *Kannst du mir sagen, wo der Bahnhof ist?* = İstasyonun nerede olduğunu söyleyebilir misin?\n• Evet/hayır sorularında **ob** kullanılır: *Ich weiß nicht, ob er kommt.* = Gelip gelmeyeceğini bilmiyorum.`;
+            if (/zu-infinitiv|infinitiv mit zu|zu ile mastar|zu kullanımı|um.*zu|ohne.*zu/.test(low)) return prefix +
+                `**zu + Infinitiv**: Bazı fiil ve ifadelerden sonra ikinci fiil **zu + mastar** olur.\n\n• *Ich hoffe, dich zu sehen.* = Seni görmeyi umuyorum.\n• *Es ist wichtig, regelmäßig zu lernen.* = Düzenli çalışmak önemlidir.\n• **um ... zu** amaç bildirir: *Ich lerne, um die Prüfung zu bestehen.* = Sınavı geçmek için çalışıyorum.\n\nAyrılabilen fiilde zu, ön ek ile fiilin arasına girer: *aufzustehen*.`;
+            if (/possessiv|iyelik zamir|iyelik artikel/.test(low)) return prefix +
+                `**Possessivartikel (iyelik belirteçleri)**: mein (benim), dein (senin), sein (onun-eril/nötr), ihr (onun-dişil/onların), unser (bizim), euer (sizin), Ihr (resmî sizin).\n\nİsmin cinsiyetine ve hâline göre çekimlenir: *mein Vater*, *meine Mutter*, *mein Kind*. Akkusativ: *Ich sehe meinen Vater.* Dativ: *Ich helfe meiner Mutter.*`;
+            if (/fragewort|w-fragen|soru kelime|soru sözcük|woher|wann|warum|wie viel/.test(low)) return prefix +
+                `**W-Fragen (soru kelimeleri)**\n\n• Wer? kim? • Was? ne? • Wo? nerede? • Wohin? nereye? • Woher? nereden?\n• Wann? ne zaman? • Warum? neden? • Wie? nasıl? • Wie viel? ne kadar? • Wie viele? kaç tane?\n\nW-sorusunda soru kelimesi başta, çekimli fiil ikinci konumdadır: *Warum lernst du Deutsch?* = Neden Almanca öğreniyorsun?`;
+            if (/artikel.*neden|neden.*artikel|cinsiyet/.test(low)) return prefix +
+                `Almancada isimlerin **gramatik cinsiyeti** vardır: der (eril), die (dişil), das (nötr). Bu cinsiyet her zaman kelimenin gerçek anlamıyla ilgili değildir; kelimeyle birlikte ezberlenir.\n\nİpuçları: **-ung, -heit, -keit** ile biten isimler genellikle *die*; **-chen, -lein** ile bitenler *das*; günler, aylar ve mevsimler genellikle *der* olur. İstisnalar vardır.`;
+            if (/çevir|translate|übersetz|anlamı ne|ne demek/.test(low)) {
+                const tokens = q.replace(/[?!.,;:()“”"']/g,' ').split(/\s+/).filter(Boolean);
+                const translated = tokens.map(token => { const entry = DERYA_WORDS[token.toLocaleLowerCase('tr-TR')]; return entry ? `${token} = ${entry[0]}` : null; }).filter(Boolean);
+                if (translated.length) return prefix + `**Sözlüğümde bulduğum kelimeler:**\n\n${translated.map(x=>'• '+x).join('\n')}\n\nCümlenin tamamını çevirmek için kelime sırası ve çekimleri de incelemek gerekir. Bilmediğim kelimeleri tahmin ederek çevirmiyorum.`;
+            }
+            if (/bunu|burayı|şunu|onu|daha basit|tekrar anlat|anlamadım|örnek ver/.test(low)) return prefix +
+                `Daha basit anlatalım. Hangi kelimeyi veya kuralı kastettiğini bu mesajda göremiyorum. Anlamadığın cümleyi buraya kopyala; onu küçük adımlara böleyim: kural, neden, iki kolay örnek ve mini alıştırma.`;
+            const words = low.replace(/[?!.,;:()]/g,' ').split(/\s+/).filter(Boolean);
+            const found = words.map(w => [w, DERYA_WORDS[w]]).find(x => x[1]);
+            if (found && words.length <= 4) return prefix + `**${found[0]}** = **${found[1][0]}**. (${found[1][1]})\n\nÖrnek: *Ich lerne Deutsch.* = Almanca öğreniyorum. İsimleri artikelleriyle birlikte öğrenmeyi unutma.`;
+
+            const whyMatch = low.match(/(?:neden|niçin)\s+(.+)/);
+            const howMatch = low.match(/(?:nasıl|ne şekilde)\s+(.+)/);
+            const topicHint = (whyMatch?.[1] || howMatch?.[1] || q).replace(/[?!.]+$/,'').trim();
+            return prefix + `Sorunu aldım: **“${topicHint}”**.\n\nBu konuda yerleşik notlarımda doğrudan eşleşen bir başlık bulamadım; yanlış bilgi vermek istemem. Almanca cümleyi veya sorudaki örneği aynen gönderirsen kelimeleri, fiili, artikel ve hâl kullanımını adım adım inceleyebilirim.\n\n**Önemli:** Bu defter tamamen çevrimdışı çalıştığı için her yeni konuyu kendi kendine öğrenemez veya internetten araştıramaz. Bilmediğim bir ayrıntıyı uydurmak yerine senden örnek isteyeceğim.`;
+        }
+
+        let deryaReplyInProgress = false;
+
+        async function handleDeryaSubmit(event) {
+            if (event) event.preventDefault();
+            if (deryaReplyInProgress) return;
+            const input = document.getElementById('derya-prompt-input');
+            const query = (input?.value || '').trim();
+            if (!query) {
+                input?.focus();
+                return;
+            }
+            deryaReplyInProgress = true;
+            const sendButton = document.getElementById('btn-derya-send');
+            if (sendButton) { sendButton.disabled = true; sendButton.textContent = 'Yanıt hazırlanıyor…'; }
+            if (input) input.value = '';
+            appendDeryaMessage('user', query);
+
+            try {
+                const levelCommand = parseLevelCommand(query);
+                if (levelCommand) {
+                    setStudyLevel(levelCommand.level);
+                    appendDeryaMessage('assistant', `Sehr gut! Açıklama seviyemizi **${levelCommand.level}** yaptım. ${LEVEL_DESCRIPTIONS[levelCommand.level]} Şimdi hangi Almanca konusunu çalışıyoruz?`);
+                    return;
+                }
+
+                const greetingReply = getDeryaGreetingReply(query);
+                if (greetingReply) {
+                    sessionOffTopicCount = 0;
+                    appendDeryaMessage('assistant', greetingReply);
+                    return;
+                }
+
+                if (!isGermanStudyQuestion(query)) {
+                    appendDeryaMessage('assistant', handleOffTopicTurn(query, activeStudyLevel));
+                    return;
+                }
+
+                sessionOffTopicCount = 0;
+                const loading = 'Bir dakika, defterime bakıyorum…';
+                appendDeryaMessage('assistant', loading);
+                await new Promise(resolve => setTimeout(resolve, 120));
+                const box = document.getElementById('derya-chat-messages');
+                const last = box?.lastElementChild;
+                if (last && last.textContent.includes(loading)) last.remove();
+                const answer = getOfflineDeryaReply(query, activeStudyLevel);
+                appendDeryaMessage('assistant', (typeof answer === 'string' && answer.trim()) ? answer : 'Sorunu aldım ancak uygun bir açıklama oluşturamadım. Almanca cümleyi veya konu başlığını biraz daha ayrıntılı yazar mısın?');
+            } catch (error) {
+                console.error('Frau Derya yanıt hatası:', error);
+                appendDeryaMessage('assistant', 'Yanıtı hazırlarken küçük bir teknik sorun oluştu. Sorunu tekrar göndermeyi dener misin?');
+            } finally {
+                deryaReplyInProgress = false;
+                if (sendButton) { sendButton.disabled = false; sendButton.textContent = 'Gönder →'; }
+                input?.focus();
+            }
+        }
+
+        function appendDeryaMessage(role, content) {
+            const box = document.getElementById('derya-chat-messages');
+            if (!box) return;
+
+            const row = document.createElement('div');
+            const isUser = role === 'user';
+            row.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = isUser
+                ? 'max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-br-sm px-4 py-3 bg-[#1e4d8c] text-white text-sm leading-relaxed shadow-xs'
+                : 'max-w-[92%] sm:max-w-[82%] rounded-2xl rounded-bl-sm px-4 py-3.5 bg-[#fcfaf5] border border-[#e5dec9] text-[#1b2232] text-sm leading-relaxed shadow-xs';
+
+            bubble.innerHTML = isUser ? escapeHtml(content).replace(/\n/g, '<br>') : formatDeryaMarkdown(content);
+            row.appendChild(bubble);
+            box.appendChild(row);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function ensureDeryaIntroMessage() {
+            const box = document.getElementById('derya-chat-messages');
+            if (!box || box.children.length > 0) return;
+            appendDeryaMessage(
+                'assistant',
+                `**Hallo & Merhaba!** Ben **Frau Derya (Frau Kırsoy)** — defterin **tamamen çevrimdışı** çalışan yapay zekâ çalışma asistanıyım.
+
+• **Çevrimdışı & Şeffaf Kimlik:** Harici sunucu veya API kullanmadan yerel dil bilgisi ve kelime notlarıyla yanıt veririm. Yapay zekâyım; insani duygularım veya günlük ruh hâlim yoktur.
+• **A1 Başlangıç & A1–C2 Kontrolü:** Ders sorularına varsayılan olarak **A1** seviyesinde başlarım. İstediğin zaman seviye tuşlarından veya *"seviyeyi B1 yap"*, *"C2 yap"*, *"A1'e dön"* diyerek seviyeyi değiştirebilirsin.
+• **Sesli Giriş:** Mikrofon tuşuna **bir kez basınca** ses almaya başlarım, **bir kez daha basınca** almayı bırakırım. (Sesli yanıt oynatma kapalıdır; yalnızca sen ses verirsin.)
+
+Bugün hangi Almanca konuyu, kelimeyi veya çeviriyi çalışalım?`
+            );
+        }
+
+        function closeDeryaModal() {
+            if (isVoiceListening) {
+                stopVoiceCapture(false);
+            }
+            document.getElementById('derya-fullscreen-modal')?.classList.add('hidden');
+        }
+
+        function toggleDeryaFullscreenMode() {
+            const shell = document.getElementById('derya-panel-shell');
+            const btn = document.getElementById('btn-derya-fullscreen');
+            if (!shell) return;
+            const expanded = shell.classList.toggle('sm:max-w-none');
+            shell.classList.toggle('sm:h-screen', expanded);
+            shell.classList.toggle('sm:rounded-none', expanded);
+            shell.classList.toggle('sm:max-w-4xl', !expanded);
+            shell.classList.toggle('sm:h-[90vh]', !expanded);
+            shell.classList.toggle('sm:rounded-2xl', !expanded);
+            if (btn) btn.textContent = expanded ? 'Normal Pencere' : 'Tam Ekran Büyüt';
+        }
+
+        function handleLevelButtonClick(lvl) {
+            setStudyLevel(lvl);
+            appendDeryaMessage(
+                'assistant',
+                `Açıklama seviyesi **${lvl}** olarak ayarlandı. (${LEVEL_DESCRIPTIONS[lvl]}) Ders sorularını bu seviyeye göre yanıtlayacağım.`
+            );
+        }
+
+        function sendQuickDeryaPrompt(promptText) {
+            openDeryaModal(promptText);
+            handleDeryaSubmit();
+        }
+
+        function handleDeryaInputKeydown(e) {
+            if (e && e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleDeryaSubmit();
+            }
+        }
+
+        function openDeryaModal(prefillText = '') {
+            const modal = document.getElementById('derya-fullscreen-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            ensureDeryaIntroMessage();
+            const input = document.getElementById('derya-prompt-input');
+            if (input) {
+                if (prefillText) input.value = prefillText;
+                input.focus();
+            }
+        }
+
+        // =====================================================================
+        // 9. KULLANICI SESLİ GİRİŞİ (AÇ-KAPA TOGGLE, SESLİ ÇIKIŞ YOK)
+        // =====================================================================
+        let speechRecognizer = null;
+        let isVoiceListening = false;
+        let voiceBufferText = '';
+
+        function setVoiceStatus(msg, visible = true) {
+            const bar = document.getElementById('voice-status-bar');
+            if (!bar) return;
+            bar.textContent = msg;
+            bar.classList.toggle('hidden', !visible);
+        }
+
+        function syncVoiceToggleButton(listening) {
+            const btn = document.getElementById('btn-voice-toggle');
+            const icon = document.getElementById('voice-icon');
+            const label = document.getElementById('voice-label');
+            if (!btn || !icon || !label) return;
+
+            if (listening) {
+                btn.classList.add('mic-listening-active', 'bg-[#fdf2f0]', 'border-[#b83227]');
+                icon.textContent = '⏹️';
+                label.textContent = 'Almayı Bırak';
+            } else {
+                btn.classList.remove('mic-listening-active', 'bg-[#fdf2f0]', 'border-[#b83227]');
+                icon.textContent = '🎤';
+                label.textContent = 'Sesli Al';
+            }
+        }
+
+        function stopVoiceCapture(submitCollectedText = false) {
+            isVoiceListening = false;
+            syncVoiceToggleButton(false);
+
+            if (speechRecognizer) {
+                try { speechRecognizer.stop(); } catch (e) {}
+                speechRecognizer = null;
+            }
+
+            const input = document.getElementById('derya-prompt-input');
+            const textToSend = (input?.value || voiceBufferText || '').trim();
+            if (submitCollectedText && textToSend) {
+                setVoiceStatus('Ses alımı durduruldu, metin gönderiliyor...', true);
+                handleDeryaSubmit();
+            } else {
+                setVoiceStatus('', false);
+            }
+        }
+
+        function toggleVoiceCapture() {
+            if (isVoiceListening) {
+                stopVoiceCapture(true);
+                return;
+            }
+
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                setVoiceStatus('Bu tarayıcıda ses tanıma desteklenmiyor; soruyu yazarak girebilirsin.', true);
+                document.getElementById('derya-prompt-input')?.focus();
+                return;
+            }
+
+            try {
+                speechRecognizer = new SpeechRec();
+                speechRecognizer.lang = document.getElementById('voice-lang-select')?.value || 'tr-TR';
+                speechRecognizer.continuous = true;
+                speechRecognizer.interimResults = true;
+                speechRecognizer.maxAlternatives = 1;
+                voiceBufferText = '';
+
+                const input = document.getElementById('derya-prompt-input');
+                const prefix = (input?.value || '').trim();
+
+                speechRecognizer.onresult = (event) => {
+                    let interim = '';
+                    let finalSegment = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) finalSegment += transcript + ' ';
+                        else interim += transcript;
+                    }
+                    if (finalSegment.trim()) {
+                        voiceBufferText = (voiceBufferText + ' ' + finalSegment).trim();
+                    }
+                    const combined = [prefix, voiceBufferText, interim].filter(Boolean).join(' ').trim();
+                    if (input) input.value = combined;
+                };
+
+                speechRecognizer.onerror = (ev) => {
+                    if (ev?.error === 'aborted') return;
+                    isVoiceListening = false;
+                    syncVoiceToggleButton(false);
+                    setVoiceStatus('Ses alınırken sorun oluştu veya mikrofon izni verilmedi. Yazarak devam edebilirsin.', true);
+                };
+
+                speechRecognizer.onend = () => {
+                    if (isVoiceListening) {
+                        isVoiceListening = false;
+                        syncVoiceToggleButton(false);
+                        setVoiceStatus('', false);
+                    }
+                };
+
+                speechRecognizer.start();
+                isVoiceListening = true;
+                syncVoiceToggleButton(true);
+                setVoiceStatus(`Ses alınıyor (${speechRecognizer.lang})... Durdurmak için tekrar "Almayı Bırak" tuşuna bas.`, true);
+            } catch (err) {
+                isVoiceListening = false;
+                syncVoiceToggleButton(false);
+                setVoiceStatus('Mikrofon başlatılamadı; metin kutusunu kullanabilirsin.', true);
+            }
+        }
+
+        // =====================================================================
+        // 10. OLAY BAĞLANTILARI VE UYGULAMA BAŞLANGICI
+        // =====================================================================
+        function bindEvents() {
+            const deryaChatForm = document.getElementById('form-derya-chat');
+            if (deryaChatForm && !deryaChatForm.dataset.submitBound) {
+                deryaChatForm.dataset.submitBound = 'true';
+                deryaChatForm.addEventListener('submit', handleDeryaSubmit);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFrauDeryaAvatars();
+            setStudyLevel('A1');
+
+            renderSavedAccounts();
+            bindEvents();
+
+            try {
+                const activeId = localStorage.getItem(ACTIVE_USER_KEY);
+                const found = readUsers().find(u => u.id === activeId);
+                if (found) {
+                    activateUser(found);
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
